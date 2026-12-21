@@ -118,3 +118,45 @@ The dashboard pairs each curated demo opportunity with a [topic-specific photogr
 18. **How is NAAC/NBA evidence generated?** `PortfolioService` aggregates verified records, hackathons, internships, and branch-wise counts into a `.txt` report.
 19. **What happens when you click Reset Demo Data?** `DatabaseManager.resetDemoData()` clears all 15 tables and re-inserts the fresh seed data.
 20. **Can Scam Shield guarantee 100% fraud detection?** No, it is an educational advisory tool; students must always verify via official college/company portals.
+Jodaan/
+│
+├── website/                                    ← FRONTEND (Web — Deployed on Vercel)
+│   ├── index.html                              ← Responsive landing page + Scam Shield demo
+│   └── assets/                                 ← Screenshots + Jodaan-Project-Summary.pdf
+│
+├── src/main/resources/com/rahul/jodaan/        ← FRONTEND ASSETS (JavaFX Desktop)
+│   ├── view/                                   ← 11 FXML UI screens (Login, Dashboard, Profile...)
+│   ├── css/                                    ← 4 stylesheets (jodaan, dashboard, login, opportunities)
+│   ├── images/                                 ← 32 local PNG posters, hero banners & logo tiles
+│   └── data/                                   ← beu_colleges.txt + ML training CSV files
+│
+├── src/main/java/com/rahul/jodaan/
+│   ├── MainApp.java                            ← App entry point (starts DB + loads Login UI)
+│   │
+│   ├── controller/                             ← FRONTEND ↔ BACKEND BRIDGE (11 controllers)
+│   │   └── Handles button clicks, navigation, and updates UI from services
+│   │
+│   ├── service/                                ← BACKEND CORE (34 services)
+│   │   └── Auth, Trust Gate, AvsarRank ML, Scam Shield, Mentor Booking,
+│   │       Eligibility Extractor, Live Sync, Image Cache, Portfolio, Analytics
+│   │
+│   ├── connector/                              ← BACKEND EXTERNAL FEEDS (14 connectors)
+│   │   └── Remotive, Arbeitnow, RemoteOK, Jobicy, WWR RSS, Codeforces,
+│   │       Greenhouse, Lever, Ashby, Adzuna, Kaggle, Custom Feeds
+│   │
+│   ├── model/                                  ← SHARED DATA OBJECTS (31 models)
+│   │   └── User, StudentProfile, Mentor, Opportunity, ScamResult, Booking, etc.
+│   │
+│   ├── util/                                   ← BACKEND & UI HELPERS (17 files)
+│   │   └── AnimationUtil, PasswordHasher, DateFormatter, CsvReader, Modals
+│   │
+│   └── repository/                             ← DATABASE LAYER (10 DAOs)
+│       └── DatabaseManager + PreparedStatement queries for all 41 SQLite tables
+│
+├── data/                                       ← DATABASE STORAGE (Local, gitignored)
+│   └── jodaan.db                               ← Embedded SQLite database
+│
+├── config/                                     ← API KEY TEMPLATES (.example files)
+├── src/test/                                   ← TESTS (71 JUnit 5 tests across 9 files)
+├── docs/                                       ← ER diagram, photo notes & screenshots
+└── pom.xml                                     ← Maven build & dependency config

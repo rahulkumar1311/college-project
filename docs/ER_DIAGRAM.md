@@ -118,6 +118,27 @@ erDiagram
         string organization
         int verified
     }
+    LEARNING_PLANS {
+        int id PK
+        int user_id FK
+        string skill_name
+        string start_date
+        string target_date
+        string status
+        int related_opportunities_count
+        string created_at
+        string updated_at
+    }
+    LEARNING_MILESTONES {
+        int id PK
+        int plan_id FK
+        string title
+        string due_date
+        int completed
+        int sort_order
+    }
+    USERS ||--o{ LEARNING_PLANS : owns
+    LEARNING_PLANS ||--o{ LEARNING_MILESTONES : tracks
     SCAM_CHECKS {
         int id PK
         int user_id FK
