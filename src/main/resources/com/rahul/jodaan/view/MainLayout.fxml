@@ -22,8 +22,13 @@
                 <Button fx:id="navPortfolio" text="Portfolio" onAction="#showPortfolio" minWidth="-Infinity" styleClass="nav-item"/>
                 <MenuButton fx:id="moreMenuBtn" text="More" minWidth="-Infinity" styleClass="nav-more-menu">
                     <items>
+                        <MenuItem fx:id="dashboardItem" text="Dashboard" onAction="#showDashboard"/>
+                        <MenuItem fx:id="opportunitiesItem" text="Opportunities" onAction="#showOpportunities"/>
                         <MenuItem fx:id="hackathonItem" text="Hackathons" onAction="#showHackathons"/>
                         <MenuItem fx:id="internshipItem" text="Internships" onAction="#showInternships"/>
+                        <MenuItem fx:id="mentorsItem" text="Mentors" onAction="#showMentorTeam"/>
+                        <MenuItem fx:id="resourcesItem" text="Resources" onAction="#showResources"/>
+                        <MenuItem fx:id="portfolioItem" text="Portfolio" onAction="#showPortfolio"/>
                         <MenuItem text="Scam Shield" onAction="#showScamShield"/>
                         <MenuItem text="Opportunity sources" onAction="#showSources"/>
                         <MenuItem fx:id="adminItem" text="Admin insights" onAction="#showAdmin"/>

@@ -46,8 +46,13 @@ public class MainController {
     @FXML private Button navPortfolio;
     @FXML private MenuButton moreMenuBtn;
     @FXML private MenuItem adminItem;
+    @FXML private MenuItem dashboardItem;
+    @FXML private MenuItem opportunitiesItem;
     @FXML private MenuItem hackathonItem;
     @FXML private MenuItem internshipItem;
+    @FXML private MenuItem mentorsItem;
+    @FXML private MenuItem resourcesItem;
+    @FXML private MenuItem portfolioItem;
     @FXML private Button searchButton;
     @FXML private Button notificationBtn;
     @FXML private Button avatarButton;
@@ -66,14 +71,39 @@ public class MainController {
         navSlide = new Timeline(new KeyFrame(Duration.millis(300),
                 new KeyValue(navIndicator.translateXProperty(), 0, AnimationUtil.GLIDE),
                 new KeyValue(navIndicator.scaleXProperty(), 1, AnimationUtil.GLIDE)));
-        for (Button shortcut : List.of(navHackathons, navInternships)) {
+        for (Button shortcut : List.of(navDashboard, navOpportunities, navHackathons, navInternships,
+                navMentors, navResources, navPortfolio)) {
             shortcut.managedProperty().bind(shortcut.visibleProperty());
-            shortcut.visibleProperty().bind(navigation.widthProperty().greaterThanOrEqualTo(1220));
         }
+        // Desktop (>=1220): all links. Laptop/Tablet-L (900-1219): collapse Hackathons & Internships.
+        // Tablet-P (680-899): also collapse Resources & Portfolio. Mobile (<680): collapse all into More menu.
+        navHackathons.visibleProperty().bind(navigation.widthProperty().greaterThanOrEqualTo(1220));
+        navInternships.visibleProperty().bind(navigation.widthProperty().greaterThanOrEqualTo(1220));
+        navResources.visibleProperty().bind(navigation.widthProperty().greaterThanOrEqualTo(900));
+        navPortfolio.visibleProperty().bind(navigation.widthProperty().greaterThanOrEqualTo(900));
+        navDashboard.visibleProperty().bind(navigation.widthProperty().greaterThanOrEqualTo(680));
+        navOpportunities.visibleProperty().bind(navigation.widthProperty().greaterThanOrEqualTo(680));
+        navMentors.visibleProperty().bind(navigation.widthProperty().greaterThanOrEqualTo(680));
+
+        dashboardItem.visibleProperty().bind(navDashboard.visibleProperty().not());
+        opportunitiesItem.visibleProperty().bind(navOpportunities.visibleProperty().not());
         hackathonItem.visibleProperty().bind(navHackathons.visibleProperty().not());
         internshipItem.visibleProperty().bind(navInternships.visibleProperty().not());
-        navHackathons.visibleProperty().addListener((obs, before, after) -> updateActiveNav(false));
-        navInternships.visibleProperty().addListener((obs, before, after) -> updateActiveNav(false));
+        mentorsItem.visibleProperty().bind(navMentors.visibleProperty().not());
+        resourcesItem.visibleProperty().bind(navResources.visibleProperty().not());
+        portfolioItem.visibleProperty().bind(navPortfolio.visibleProperty().not());
+
+        navigation.widthProperty().addListener((obs, oldW, newW) -> {
+            boolean compact = newW.doubleValue() < 760;
+            if (compact) {
+                if (!navigation.getStyleClass().contains("nav-compact")) navigation.getStyleClass().add("nav-compact");
+                navigation.setSpacing(6);
+            } else {
+                navigation.getStyleClass().remove("nav-compact");
+                navigation.setSpacing(16);
+            }
+            updateActiveNav(false);
+        });
         searchButton.setTooltip(new Tooltip("Search opportunities (" + searchShortcut.getDisplayText() + ")"));
         navigation.sceneProperty().addListener((obs, oldScene, scene) -> {
             if (oldScene != null) oldScene.getAccelerators().remove(searchShortcut);
