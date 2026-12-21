@@ -47,6 +47,19 @@
                 <Button fx:id="heroNextBtn" text="›" accessibleText="Next opportunity" onAction="#nextHeroSlide" styleClass="carousel-arrow-btn"/>
             </HBox>
         </StackPane>
+        <HBox alignment="CENTER_LEFT" spacing="14" style="-fx-padding: 0 36;">
+            <VBox spacing="2" HBox.hgrow="ALWAYS" styleClass="card" style="-fx-padding: 16 20;">
+                <HBox alignment="CENTER_LEFT" spacing="14">
+                    <VBox spacing="3" HBox.hgrow="ALWAYS">
+                        <Label text="AVSAR SIMULATOR" styleClass="eyebrow-teal"/>
+                        <Label text="Discover Your Next Skill" styleClass="card-title"/>
+                        <Label fx:id="simulatorBannerSubtitle" text="See which skills unlock the most eligible opportunities before your target deadline."
+                               wrapText="true" styleClass="card-subtitle"/>
+                    </VBox>
+                    <Button text="Open Simulator" onAction="#showAvsarSimulator" styleClass="primary-button" minWidth="-Infinity"/>
+                </HBox>
+            </VBox>
+        </HBox>
         <VBox fx:id="rowsContainer" minWidth="0" spacing="28" style="-fx-padding: 0 36;"/>
         <HBox alignment="CENTER_LEFT" spacing="14" style="-fx-padding: 0 38;">
             <Label fx:id="syncLabel" styleClass="card-subtitle" wrapText="true"/>

@@ -1,84 +1,180 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.chart.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
 <ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.rahul.jodaan.controller.AvsarSimulatorController"
-            fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-pane">
-    <StackPane style="-fx-padding: 28 24 44 24;">
-        <VBox fx:id="simulatorCard" maxWidth="760" spacing="20" styleClass="card"
-              style="-fx-padding: 28 30;">
+            stylesheets="@../css/avsar-simulator.css"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-pane sim-root">
+    <VBox spacing="22" style="-fx-padding: 24 30 48 30;" maxWidth="1360">
 
-            <!-- Header -->
-            <VBox spacing="5" alignment="CENTER"
-                  style="-fx-border-color: -jd-line; -fx-border-width: 0 0 1 0; -fx-padding: 0 0 16 0;">
-                <Label text="JODAAN AVSAR SIMULATOR" styleClass="page-title" wrapText="true"
-                       style="-fx-font-size: 28px; -fx-alignment: CENTER;"/>
-                <Label text="Today's skills, tomorrow's opportunities." styleClass="card-subtitle" wrapText="true"
-                       style="-fx-font-size: 14.5px;"/>
+        <!-- SECTION A: HEADER -->
+        <HBox styleClass="sim-header" alignment="CENTER_LEFT" spacing="18">
+            <VBox spacing="6" HBox.hgrow="ALWAYS">
+                <Label text="AVSAR SIMULATOR" styleClass="eyebrow-teal"/>
+                <Label text="Learn one skill, unlock new opportunities." styleClass="page-title" wrapText="true"/>
+                <Label text="Today's skills, tomorrow's opportunities. Test up to 5 hypothetical skills safely — your real profile never changes until you confirm."
+                       wrapText="true" styleClass="body-text"/>
             </VBox>
+            <VBox alignment="CENTER_RIGHT" spacing="8" minWidth="-Infinity">
+                <Button text="Reset Simulation" onAction="#handleResetSimulation" styleClass="secondary-button"/>
+                <Label fx:id="loadingLabel" text="Ready" styleClass="muted-text"/>
+            </VBox>
+        </HBox>
 
-            <!-- Summary Strip -->
-            <GridPane fx:id="summaryGrid" hgap="14" vgap="10"
-                      style="-fx-background-color: -jd-surface; -fx-border-color: -jd-line; -fx-border-radius: 14; -fx-background-radius: 14; -fx-padding: 14 18;">
+        <!-- SECTION B: STUDENT SKILLS & TARGET DATE -->
+        <VBox styleClass="card" spacing="14">
+            <Label text="1. Your Skills &amp; Target Date" styleClass="section-title"/>
+            <GridPane hgap="20" vgap="14">
                 <columnConstraints>
-                    <ColumnConstraints percentWidth="36"/>
-                    <ColumnConstraints percentWidth="32"/>
-                    <ColumnConstraints percentWidth="32"/>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
                 </columnConstraints>
-                <VBox spacing="2" GridPane.columnIndex="0">
-                    <Label text="Current Skills" styleClass="stat-label"/>
-                    <Label fx:id="currentSkillsLabel" text="-" wrapText="true"
-                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -jd-ink;"/>
+
+                <VBox spacing="8" GridPane.columnIndex="0">
+                    <Label text="Current Skills (Read-Only from Profile)" styleClass="stat-label"/>
+                    <FlowPane fx:id="currentSkillsPane" hgap="8" vgap="8"/>
+                    <Label text="Hypothetical Skills (Up to 5)" styleClass="stat-label" style="-fx-padding: 6 0 0 0;"/>
+                    <FlowPane fx:id="simulatedSkillsPane" hgap="8" vgap="8"/>
                 </VBox>
-                <VBox spacing="2" GridPane.columnIndex="1">
-                    <Label text="Current Matches" styleClass="stat-label"/>
-                    <Label fx:id="currentMatchesLabel" text="0 Opportunities"
-                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -jd-cocoa;"/>
+
+                <VBox spacing="10" GridPane.columnIndex="1">
+                    <Label text="Search &amp; Add a Skill to Simulate" styleClass="stat-label"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <ComboBox fx:id="skillPickerCombo" editable="true" maxWidth="Infinity" HBox.hgrow="ALWAYS"
+                                  promptText="e.g. SQL, React, Python, Git"/>
+                        <Button text="Add Skill" onAction="#handleAddSimulatedSkill" styleClass="primary-button" minWidth="-Infinity"/>
+                    </HBox>
+                    <Label text="Target Completion Date" styleClass="stat-label" style="-fx-padding: 4 0 0 0;"/>
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <DatePicker fx:id="targetDatePicker" onAction="#handleCustomDateSelected" prefWidth="175"/>
+                        <FlowPane fx:id="datePresetsPane" hgap="6" vgap="6" HBox.hgrow="ALWAYS">
+                            <Button text="7 Days" onAction="#handleTarget7" styleClass="sim-date-chip"/>
+                            <Button text="15 Days" onAction="#handleTarget15" styleClass="sim-date-chip"/>
+                            <Button text="30 Days" onAction="#handleTarget30" styleClass="sim-date-chip sim-date-chip-active"/>
+                            <Button text="60 Days" onAction="#handleTarget60" styleClass="sim-date-chip"/>
+                        </FlowPane>
+                    </HBox>
                 </VBox>
-                <VBox spacing="4" GridPane.columnIndex="2">
-                    <Label text="Learning Target" styleClass="stat-label"/>
-                    <ComboBox fx:id="targetCombo" maxWidth="Infinity" onAction="#handleTargetChange"/>
+            </GridPane>
+            <Label fx:id="statusNoticeLabel" wrapText="true" styleClass="muted-text"/>
+        </VBox>
+
+        <!-- SECTION C: 4 LIVE COMPARISON CARDS -->
+        <GridPane hgap="14" vgap="14">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+                <ColumnConstraints percentWidth="25"/>
+            </columnConstraints>
+            <VBox styleClass="sim-kpi-card" spacing="4" GridPane.columnIndex="0">
+                <Label text="Current Matches" styleClass="stat-label"/>
+                <Label fx:id="kpiCurrentMatches" text="0" styleClass="sim-kpi-value"/>
+                <Label text="Eligible &amp; trusted right now" styleClass="muted-text" wrapText="true"/>
+            </VBox>
+            <VBox styleClass="sim-kpi-card" spacing="4" GridPane.columnIndex="1">
+                <Label text="Projected Matches" styleClass="stat-label"/>
+                <Label fx:id="kpiProjectedMatches" text="0" styleClass="sim-kpi-value"/>
+                <Label text="With simulated skills added" styleClass="muted-text" wrapText="true"/>
+            </VBox>
+            <VBox styleClass="sim-kpi-card" spacing="4" GridPane.columnIndex="2">
+                <Label text="Additional Matches" styleClass="stat-label"/>
+                <Label fx:id="kpiAdditionalMatches" text="+0" styleClass="sim-kpi-value sim-kpi-good"/>
+                <Label fx:id="kpiPartialHint" text="0 partial improvements" styleClass="muted-text" wrapText="true"/>
+            </VBox>
+            <VBox styleClass="sim-kpi-card" spacing="4" GridPane.columnIndex="3">
+                <Label text="Remaining Skill Gaps" styleClass="stat-label"/>
+                <Label fx:id="kpiRemainingGaps" text="0" styleClass="sim-kpi-value"/>
+                <Label fx:id="kpiUnknownHint" text="0 unknown deadlines" styleClass="muted-text" wrapText="true"/>
+            </VBox>
+        </GridPane>
+
+        <!-- SECTION D: VISUAL ANALYTICS -->
+        <VBox styleClass="card" spacing="16">
+            <Label text="2. Visual Impact Analytics" styleClass="section-title"/>
+            <GridPane hgap="18" vgap="16">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="40"/>
+                    <ColumnConstraints percentWidth="30"/>
+                    <ColumnConstraints percentWidth="30"/>
+                </columnConstraints>
+
+                <VBox spacing="6" GridPane.columnIndex="0">
+                    <Label text="Top Recommended Skills (+New Matches)" styleClass="stat-label"/>
+                    <BarChart fx:id="skillsBarChart" prefHeight="230" animated="false" legendVisible="false">
+                        <xAxis><NumberAxis label="Opportunities" minorTickVisible="false"/></xAxis>
+                        <yAxis><CategoryAxis/></yAxis>
+                    </BarChart>
+                </VBox>
+
+                <VBox spacing="6" GridPane.columnIndex="1">
+                    <Label text="Before vs After Comparison" styleClass="stat-label"/>
+                    <BarChart fx:id="compareBarChart" prefHeight="230" animated="false" legendVisible="false">
+                        <xAxis><CategoryAxis/></xAxis>
+                        <yAxis><NumberAxis label="Matches" minorTickVisible="false"/></yAxis>
+                    </BarChart>
+                </VBox>
+
+                <VBox spacing="8" alignment="CENTER" GridPane.columnIndex="2">
+                    <Label text="Skill Coverage Progress" styleClass="stat-label"/>
+                    <Canvas fx:id="coverageRingCanvas" width="170" height="170"/>
+                    <Label fx:id="ringCaptionLabel" text="0% of considered listings" styleClass="muted-text" wrapText="true"/>
                 </VBox>
             </GridPane>
 
-            <!-- Skill Impact Bars -->
-            <VBox spacing="12" style="-fx-border-color: -jd-line; -fx-border-width: 1 0 1 0; -fx-padding: 18 0;">
-                <HBox alignment="CENTER_LEFT">
-                    <Label text="Skill Impact Simulation" styleClass="card-title"/>
-                    <Region HBox.hgrow="ALWAYS"/>
-                    <Label fx:id="totalOppsLabel" styleClass="muted-text"/>
-                </HBox>
-                <VBox fx:id="skillBarsBox" spacing="12"/>
-            </VBox>
-
-            <!-- Best Combination Panel -->
-            <VBox spacing="12" alignment="CENTER_LEFT"
-                  style="-fx-background-color: -jd-surface; -fx-border-color: -jd-cocoa; -fx-border-width: 1.5; -fx-border-radius: 16; -fx-background-radius: 16; -fx-padding: 20 22;">
-                <Label text="BEST COMBINATION" styleClass="eyebrow-teal"/>
-                <Label fx:id="bestComboTitle" text="-" styleClass="section-title" wrapText="true"
-                       style="-fx-font-size: 26px;"/>
-
-                <HBox spacing="12" alignment="CENTER_LEFT">
-                    <Label fx:id="beforeCountLabel" text="0 Matches" styleClass="badge-neutral"
-                           style="-fx-font-size: 13px; -fx-padding: 6 12;"/>
-                    <Label text="────────────►" style="-fx-text-fill: -jd-cocoa; -fx-font-weight: bold;"/>
-                    <Label fx:id="afterCountLabel" text="0 Matches" styleClass="badge-success"
-                           style="-fx-font-size: 13px; -fx-padding: 6 12;"/>
-                </HBox>
-
-                <Label fx:id="deltaLabel" text="0 Additional Skill Matches"
-                       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -jd-good;"/>
-
-                <FlowPane hgap="10" vgap="10" style="-fx-padding: 8 0 0 0;">
-                    <Button text="Find Mentor" onAction="#handleFindMentor" styleClass="primary-button"/>
-                    <Button text="Create Learning Plan" onAction="#handleCreatePlan" styleClass="secondary-button"/>
-                    <Button text="View Opportunities" onAction="#handleViewOpportunities" styleClass="secondary-button"/>
-                    <Button text="Find Teammate" onAction="#handleFindTeammate" styleClass="secondary-button"/>
-                </FlowPane>
-            </VBox>
-
+            <GridPane hgap="18" vgap="14">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="55"/>
+                    <ColumnConstraints percentWidth="45"/>
+                </columnConstraints>
+                <VBox spacing="8" GridPane.columnIndex="0">
+                    <Label text="Best Two-Skill Combinations" styleClass="stat-label"/>
+                    <VBox fx:id="combinationsBox" spacing="8"/>
+                </VBox>
+                <VBox spacing="6" GridPane.columnIndex="1">
+                    <Label text="Deadline Distribution" styleClass="stat-label"/>
+                    <BarChart fx:id="deadlineBarChart" prefHeight="210" animated="false" legendVisible="false">
+                        <xAxis><CategoryAxis/></xAxis>
+                        <yAxis><NumberAxis label="Listings" minorTickVisible="false"/></yAxis>
+                    </BarChart>
+                </VBox>
+            </GridPane>
         </VBox>
-    </StackPane>
+
+        <!-- SECTION G: DATA-DRIVEN INSIGHTS (ENGLISH) -->
+        <VBox styleClass="card" spacing="10">
+            <Label text="3. Key Insights" styleClass="section-title"/>
+            <VBox fx:id="insightsBox" spacing="8"/>
+        </VBox>
+
+        <!-- SECTION E: BEST NEXT SKILL CARDS -->
+        <VBox styleClass="card" spacing="12">
+            <Label text="4. Best Next Skill Recommendations" styleClass="section-title"/>
+            <VBox fx:id="recommendationsBox" spacing="10"/>
+        </VBox>
+
+        <!-- SECTION F: NEWLY MATCHED & PARTIAL OPPORTUNITIES -->
+        <VBox styleClass="card" spacing="12">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="5. Newly Matched &amp; Improved Opportunities" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="excludedLabel" styleClass="muted-text"/>
+            </HBox>
+            <VBox fx:id="opportunitiesBox" spacing="10"/>
+        </VBox>
+
+        <!-- SECTION H: PERSISTENT LEARNING PLANS -->
+        <VBox styleClass="card" spacing="12">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="6. My Persistent Learning Plans" styleClass="section-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label text="Saved to SQLite across sessions" styleClass="muted-text"/>
+            </HBox>
+            <VBox fx:id="learningPlansBox" spacing="10"/>
+        </VBox>
+
+    </VBox>
 </ScrollPane>

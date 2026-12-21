@@ -47,6 +47,7 @@ public class DashboardController {
     @FXML private Button pauseButton;
     @FXML private Label slideCounter;
     @FXML private VBox rowsContainer;
+    @FXML private Label simulatorBannerSubtitle;
     @FXML private StackPane collegeMarqueeContainer;
     @FXML private Label syncLabel;
 
@@ -85,6 +86,22 @@ public class DashboardController {
                 : liveCount + " cached live listings" + (lastSync == null ? "" : "   ·   Last sync " + lastSync));
         collegeMarqueeContainer.getChildren().add(new CollegeMarquee(name ->
                 MainController.getInstance().showToast(name)));
+        if (simulatorBannerSubtitle != null && user != null) {
+            var activePlans = AppContext.learningPlans().getActivePlansForStudent(user.getId());
+            if (!activePlans.isEmpty()) {
+                var topPlan = activePlans.getFirst();
+                simulatorBannerSubtitle.setText("Active plan: " + topPlan.getSkillName() + " (" + topPlan.getCompletionPercent()
+                        + "% complete, target " + DateFormatter.formatDisplay(topPlan.getTargetDate()) + ") — "
+                        + activePlans.size() + " active " + (activePlans.size() == 1 ? "plan" : "plans") + ".");
+            }
+        }
+    }
+
+    @FXML
+    private void showAvsarSimulator() {
+        if (MainController.getInstance() != null) {
+            MainController.getInstance().showAvsarSimulator();
+        }
     }
 
     private void setupCarousel() {

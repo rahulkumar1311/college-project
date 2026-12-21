@@ -1,0 +1,99 @@
+/* Avsar Simulator — warm editorial theme matching Jodaan */
+.sim-root {
+    -fx-background-color: -jd-paper;
+}
+.sim-header {
+    -fx-background-color: linear-gradient(to right, -jd-cream, -jd-butter);
+    -fx-border-color: -jd-line;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 22 26;
+}
+.sim-kpi-card {
+    -fx-background-color: -jd-cream;
+    -fx-border-color: -jd-line;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 16 18;
+    -fx-effect: dropshadow(gaussian, rgba(71,39,17,0.08), 10, 0.04, 0, 3);
+}
+.sim-kpi-value {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -jd-cocoa;
+}
+.sim-kpi-good {
+    -fx-text-fill: -jd-good;
+}
+.sim-chip-have {
+    -fx-background-color: -jd-tint;
+    -fx-border-color: -jd-line;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-text-fill: -jd-ink;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 6 12;
+}
+.sim-chip-hyp {
+    -fx-background-color: -jd-cocoa;
+    -fx-border-color: -jd-cocoa;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-text-fill: -jd-cream;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 10;
+}
+.sim-chip-remove {
+    -fx-background-color: transparent;
+    -fx-text-fill: -jd-butter;
+    -fx-font-weight: bold;
+    -fx-padding: 0 2 0 4;
+    -fx-cursor: hand;
+}
+.sim-chip-remove:hover {
+    -fx-text-fill: #FFFFFF;
+}
+.sim-rec-card {
+    -fx-background-color: -jd-surface;
+    -fx-border-color: -jd-line;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 16 18;
+}
+.sim-rec-card:hover {
+    -fx-border-color: -jd-cocoa;
+}
+.sim-insight-row {
+    -fx-background-color: -jd-surface;
+    -fx-border-color: -jd-butter;
+    -fx-border-width: 0 0 0 4;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14;
+    -fx-font-size: 13px;
+    -fx-text-fill: -jd-ink;
+}
+.sim-plan-card {
+    -fx-background-color: -jd-surface;
+    -fx-border-color: -jd-line;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 16 18;
+}
+.sim-date-chip {
+    -fx-background-color: -jd-surface;
+    -fx-border-color: -jd-line;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-text-fill: -jd-cocoa;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 6 12;
+    -fx-cursor: hand;
+}
+.sim-date-chip:hover, .sim-date-chip-active {
+    -fx-background-color: -jd-cocoa;
+    -fx-border-color: -jd-cocoa;
+    -fx-text-fill: -jd-cream;
+}
