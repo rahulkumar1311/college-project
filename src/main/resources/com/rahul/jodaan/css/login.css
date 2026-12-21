@@ -1,0 +1,47 @@
+.login-page, .sign-in-pane { -fx-background-color: -jd-paper; }
+.opening-cover { -fx-background-color: -jd-paper; }
+.opening-cover .label { -fx-text-fill: -jd-cocoa; -fx-font-size: 76px; -fx-font-weight: bold; }
+.photo-shade {
+    -fx-background-color: linear-gradient(to bottom, rgba(42,24,10,0.73), rgba(54,26,4,0.04) 36%,
+                            rgba(39,21,6,0.17) 51%, rgba(32,17,6,0.88) 83%, #211308);
+}
+.campus-caption { -fx-padding: 38 46 54 46; }
+.campus-caption .network-mark Line { -fx-stroke: -jd-cream; }
+.campus-caption .network-mark Circle { -fx-fill: -jd-cream; }
+.campus-caption .network-mark .apex { -fx-fill: -jd-butter; }
+.wordmark { -fx-text-fill: -jd-cream; -fx-font-weight: bold; -fx-font-size: 28px; }
+.campus-kicker { -fx-padding: 0 0 15 0; }
+.accent-line { -fx-background-color: -jd-butter; }
+.campus-kicker .label { -fx-text-fill: -jd-cream; -fx-font-size: 12px; -fx-font-weight: bold; }
+.campus-headline { -fx-text-fill: -jd-cream; -fx-font-size: 44px; -fx-font-weight: bold; }
+#campusTagline { -fx-text-fill: -jd-butter; }
+.campus-copy {
+    -fx-text-fill: -jd-cream; -fx-font-size: 16px; -fx-line-spacing: 3;
+    -fx-padding: 16 0 0 0;
+}
+.sign-in-pane { -fx-padding: 28 32; }
+.sign-in-pane .page-title { -fx-font-size: 38px; }
+.sign-in-pane .body-text { -fx-text-fill: -jd-muted; -fx-font-size: 15px; }
+.login-page .field-label { -fx-text-fill: -jd-ink; -fx-font-size: 13px; -fx-font-weight: bold; }
+.login-page .text-field { -fx-min-height: 46; -fx-padding: 10 14; -fx-font-size: 14px; }
+.password-input .text-field { -fx-padding: 10 68 10 14; }
+.login-page .primary-button { -fx-min-height: 46; -fx-font-size: 15px; }
+.login-page .hyperlink {
+    -fx-text-fill: -jd-cocoa; -fx-font-size: 13px; -fx-font-weight: bold;
+    -fx-border-color: transparent; -fx-padding: 2 0;
+}
+.login-page .hyperlink:hover, .login-page .hyperlink:focused { -fx-underline: true; -fx-text-fill: -jd-ink; }
+.login-page .reveal-button, .login-page .forget-button {
+    -fx-background-color: transparent; -fx-text-fill: -jd-cocoa; -fx-font-weight: bold; -fx-cursor: hand; -fx-padding: 8 15;
+}
+.login-page .forget-button { -fx-font-size: 17px; -fx-padding: 2 6; }
+.login-page .reveal-button:hover, .login-page .forget-button:hover { -fx-text-fill: -jd-ink; -fx-underline: true; }
+.form-error { -fx-text-fill: -jd-danger; -fx-font-size: 13px; }
+.demo-mode, .remembered-account {
+    -fx-padding: 12 14; -fx-background-color: -jd-cream;
+    -fx-background-radius: 16; -fx-border-radius: 16; -fx-border-color: -jd-line;
+}
+.demo-mode .compact-secondary-button { -fx-pref-width: 110; -fx-min-height: 34; -fx-padding: 6 10; }
+.demo-mode .compact-secondary-button:hover { -fx-background-color: -jd-cocoa; -fx-text-fill: -jd-cream; }
+#studentDemoBtn { -fx-background-color: -jd-butter; -fx-border-color: transparent; -fx-font-weight: bold; }
+#studentDemoBtn:hover { -fx-background-color: -jd-cocoa; }

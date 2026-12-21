@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<ScrollPane fx:id="dashboardRoot" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.rahul.jodaan.controller.DashboardController"
+            stylesheets="@../css/dashboard.css" fitToWidth="true" hbarPolicy="NEVER">
+    <VBox spacing="24" minWidth="0" style="-fx-padding: 0 0 40 0;">
+        <StackPane fx:id="heroCarouselContainer" prefHeight="365" minHeight="365" maxHeight="365" minWidth="0">
+            <StackPane fx:id="heroArtworkLayer" mouseTransparent="true"/>
+            <Region styleClass="hero-scrim" mouseTransparent="true"/>
+            <VBox alignment="CENTER_LEFT" spacing="11" maxWidth="710" StackPane.alignment="CENTER_LEFT"
+                  style="-fx-padding: 24 24 22 40;">
+                <VBox fx:id="heroText" spacing="11">
+                    <VBox fx:id="heroHeading" spacing="11">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Region prefWidth="26" prefHeight="3" maxHeight="3" styleClass="hero-rule"/>
+                            <Label fx:id="heroEyebrow" styleClass="hero-kicker"/>
+                        </HBox>
+                        <Label fx:id="heroOppTitle" wrapText="true" maxHeight="96" styleClass="feature-title"/>
+                    </VBox>
+                    <VBox fx:id="heroInfo" spacing="11">
+                        <Label fx:id="heroOrgMeta" styleClass="feature-meta"/>
+                        <FlowPane fx:id="heroBadgesRow" hgap="8" vgap="6" alignment="CENTER_LEFT"/>
+                        <Label fx:id="heroSummary" wrapText="true" maxHeight="43" maxWidth="520" styleClass="feature-summary"/>
+                    </VBox>
+                </VBox>
+                <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 5 0 0 0;">
+                    <Button fx:id="heroDetailsBtn" text="View details" onAction="#handleHeroDetails" styleClass="primary-button"/>
+                    <Button fx:id="heroSaveBtn" text="Save" onAction="#handleHeroSave" styleClass="secondary-button" graphicTextGap="8">
+                        <graphic><SVGPath content="M1 1 L13 1 L13 17 L7 13 L1 17 Z" styleClass="nav-glyph"/></graphic>
+                    </Button>
+                </HBox>
+            </VBox>
+
+            <HBox fx:id="carouselControls" spacing="8" alignment="CENTER_RIGHT" maxHeight="-Infinity" maxWidth="-Infinity"
+                  StackPane.alignment="BOTTOM_RIGHT" style="-fx-padding: 0 38 30 0;">
+                <Label fx:id="slideCounter" styleClass="slide-counter"/>
+                <Button fx:id="heroPrevBtn" text="‹" accessibleText="Previous opportunity" onAction="#prevHeroSlide" styleClass="carousel-arrow-btn"/>
+                <StackPane fx:id="playbackControl">
+                    <Button fx:id="pauseButton" text="Ⅱ" onAction="#toggleAutoplay" styleClass="carousel-arrow-btn"/>
+                    <Circle fx:id="slideProgress" radius="19" rotate="-90" fill="TRANSPARENT"
+                            strokeWidth="2" mouseTransparent="true"/>
+                </StackPane>
+                <Button fx:id="heroNextBtn" text="›" accessibleText="Next opportunity" onAction="#nextHeroSlide" styleClass="carousel-arrow-btn"/>
+            </HBox>
+        </StackPane>
+        <VBox fx:id="rowsContainer" minWidth="0" spacing="28" style="-fx-padding: 0 36;"/>
+        <HBox alignment="CENTER_LEFT" spacing="14" style="-fx-padding: 0 38;">
+            <Label fx:id="syncLabel" styleClass="card-subtitle" wrapText="true"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Sources and sync" onAction="#showSources" styleClass="compact-secondary-button" minWidth="-Infinity"/>
+        </HBox>
+        <VBox spacing="12" minWidth="0" style="-fx-padding: 0 36;">
+            <Label text="BEU college network" styleClass="section-title"/>
+            <StackPane fx:id="collegeMarqueeContainer" minWidth="0"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

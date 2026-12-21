@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.rahul.jodaan.controller.OpportunityController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-pane"
+            stylesheets="@../css/opportunities.css">
+    <StackPane alignment="TOP_CENTER">
+        <VBox spacing="18" maxWidth="1240" minWidth="0" style="-fx-padding: 24 32 44 32;">
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="Opportunities" styleClass="page-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="countLabel" styleClass="card-subtitle"/>
+            </HBox>
+
+            <FlowPane fx:id="categoryTabsPane" hgap="8" vgap="8" minWidth="0"/>
+
+            <VBox spacing="12" styleClass="card" style="-fx-padding: 16;">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <TextField fx:id="searchField" promptText="Search by title, organization, skill or location"
+                               accessibleText="Search opportunities" minWidth="0" HBox.hgrow="ALWAYS"/>
+                    <Button text="Reset filters" onAction="#resetFilters" styleClass="secondary-button"/>
+                </HBox>
+                <FlowPane hgap="10" vgap="10" minWidth="0">
+                    <ComboBox fx:id="sourceFilter" prefWidth="150" accessibleText="Source"/>
+                    <ComboBox fx:id="branchFilter" prefWidth="158" accessibleText="Branch"/>
+                    <ComboBox fx:id="remoteFilter" prefWidth="150" accessibleText="Location mode"/>
+                    <ComboBox fx:id="statusFilter" prefWidth="160" accessibleText="Application status"/>
+                    <ComboBox fx:id="sortCombo" prefWidth="206" accessibleText="Sort opportunities"/>
+                </FlowPane>
+                <FlowPane hgap="22" vgap="10" minWidth="0">
+                    <CheckBox fx:id="eligibleOnlyCheck" text="Eligible for me"/>
+                    <CheckBox fx:id="hideExpiredCheck" text="Hide expired" selected="true"/>
+                    <CheckBox fx:id="hideScamCheck" text="Hide high scam risk"/>
+                </FlowPane>
+            </VBox>
+
+            <FlowPane fx:id="posterGrid" hgap="16" vgap="18" minWidth="0" rowValignment="TOP"/>
+            <VBox fx:id="emptyState" spacing="10" alignment="CENTER" styleClass="soft-box" visible="false">
+                <Label text="No matching opportunities" styleClass="card-title"/>
+                <Label fx:id="emptyHint" styleClass="card-subtitle" wrapText="true"/>
+            </VBox>
+            <StackPane fx:id="moreRow" visible="false">
+                <Button fx:id="moreButton" onAction="#showMore" styleClass="secondary-button"/>
+            </StackPane>
+        </VBox>
+    </StackPane>
+</ScrollPane>

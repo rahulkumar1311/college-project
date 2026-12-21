@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.rahul.jodaan.controller.ScamShieldController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-pane">
+    <StackPane alignment="TOP_CENTER">
+        <VBox spacing="18" maxWidth="1240" minWidth="0" style="-fx-padding: 24 32 44 32;">
+
+            <!-- Editorial Header -->
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <VBox spacing="4" HBox.hgrow="ALWAYS" minWidth="0">
+                    <Label text="Scam Shield" styleClass="page-title"/>
+                    <Label text="Check an internship or job offer for signs of fraud." wrapText="true" styleClass="body-text"/>
+                </VBox>
+                <HBox spacing="8" minWidth="-Infinity">
+                    <Button text="Try ₹1,570 scam demo" onAction="#loadFakeDemo" styleClass="danger-button"/>
+                    <Button text="Try low-risk demo" onAction="#loadRealDemo" styleClass="secondary-button"/>
+                </HBox>
+            </HBox>
+
+            <HBox spacing="20">
+                <!-- Left Input Card -->
+                <VBox spacing="12" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="540" minWidth="0">
+                    <Label text="Offer message" styleClass="card-title"/>
+                    <TextArea fx:id="messageArea" prefRowCount="5" wrapText="true" accessibleText="Offer message"
+                              promptText="Paste the message here. Remove any personal details first."/>
+
+                    <Label text="Optional details" styleClass="card-subtitle"/>
+                    <GridPane hgap="12" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Organization" styleClass="stat-label"/>
+                            <TextField fx:id="orgField" promptText="BharatTech Labs" accessibleText="Organization"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="Fee requested (₹)" styleClass="stat-label"/>
+                            <TextField fx:id="feeField" promptText="1,570" accessibleText="Fee requested in rupees"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Label text="Contact email" styleClass="stat-label"/>
+                            <TextField fx:id="emailField" promptText="hr@example.com" accessibleText="Contact email"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="Monthly pay (₹)" styleClass="stat-label"/>
+                            <TextField fx:id="salaryField" promptText="12,000" accessibleText="Monthly pay in rupees"/>
+                        </VBox>
+                    </GridPane>
+
+                    <Label fx:id="inputError" visible="false" wrapText="true" style="-fx-text-fill: -jd-danger; -fx-font-size: 13px;"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 4 0 0 0;">
+                        <Button fx:id="checkRiskBtn" text="Check risk" onAction="#handleCheckRisk" styleClass="primary-button"/>
+                        <Button text="Clear" onAction="#handleClear" styleClass="secondary-button"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Right Result Card -->
+                <VBox spacing="12" styleClass="card" prefWidth="470" minWidth="335">
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="Risk assessment" styleClass="card-title"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="riskLevelBadge" text="READY" minWidth="-Infinity" styleClass="badge-neutral"/>
+                    </HBox>
+
+                    <Label fx:id="riskScoreLabel" style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: -jd-cocoa;"/>
+                    <ProgressBar fx:id="riskProgressBar" progress="0.0" maxWidth="Infinity" prefHeight="8"/>
+                    <Label fx:id="mlProbLabel" styleClass="card-subtitle" wrapText="true"/>
+
+                    <VBox spacing="6">
+                        <Label text="What affects the score" styleClass="card-title"/>
+                        <VBox fx:id="reasonsBox" spacing="6"/>
+                    </VBox>
+
+                    <Region VBox.vgrow="ALWAYS"/>
+                    <Label text="Even a low score can miss a scam. Verify the offer with your college or the employer’s official website."
+                           wrapText="true" styleClass="card-subtitle"/>
+                </VBox>
+            </HBox>
+
+            <!-- Clean Footer Cards: ML Info + Recent History -->
+            <HBox spacing="20">
+                <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="540">
+                    <Label text="Recent checks" styleClass="card-title"/>
+                    <VBox fx:id="historyBox" spacing="6"/>
+                </VBox>
+
+                <VBox spacing="8" styleClass="card" prefWidth="470" minWidth="335">
+                    <Label text="Model performance" styleClass="card-title"/>
+                    <Label fx:id="mlInfoLabel" wrapText="true" styleClass="card-subtitle"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </StackPane>
+</ScrollPane>

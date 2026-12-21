@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.rahul.jodaan.controller.PortfolioController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-pane">
+    <StackPane alignment="TOP_CENTER">
+        <VBox spacing="20" maxWidth="1240" style="-fx-padding: 24 32 44 32;">
+            <VBox spacing="4">
+                <Label text="Proof portfolio" styleClass="page-title"/>
+                <Label fx:id="intro" text="Record your achievements, track verification and export a summary."
+                       wrapText="true" styleClass="body-text"/>
+            </VBox>
+            <Button fx:id="signIn" text="Sign in" onAction="#handleSignIn" styleClass="primary-button"
+                    managed="false" visible="false"/>
+
+            <FlowPane fx:id="columns" hgap="18" vgap="18" rowValignment="TOP" minWidth="0">
+                <VBox fx:id="leftColumn" spacing="18" minWidth="0">
+                    <VBox fx:id="form" spacing="12" styleClass="card">
+                        <Label text="Add an achievement" styleClass="card-title"/>
+                        <GridPane hgap="12" vgap="8">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50"/>
+                                <ColumnConstraints percentWidth="50"/>
+                            </columnConstraints>
+                            <Label text="Title" styleClass="card-subtitle"/>
+                            <Label text="Type" GridPane.columnIndex="1" styleClass="card-subtitle"/>
+                            <TextField fx:id="titleField" accessibleText="Achievement title" promptText="e.g. Best prototype"
+                                       GridPane.rowIndex="1"/>
+                            <ComboBox fx:id="typeCombo" accessibleText="Achievement type" maxWidth="Infinity"
+                                      GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            <Label text="Organization or event" GridPane.rowIndex="2" styleClass="card-subtitle"/>
+                            <Label text="Date" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="card-subtitle"/>
+                            <TextField fx:id="orgField" accessibleText="Organization or event" promptText="e.g. Campus hackathon"
+                                       GridPane.rowIndex="3"/>
+                            <DatePicker fx:id="datePicker" accessibleText="Achievement date" maxWidth="Infinity" editable="false"
+                                        GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                            <Label text="Proof link or certificate ID (optional)" GridPane.rowIndex="4" GridPane.columnSpan="2"
+                                   styleClass="card-subtitle"/>
+                            <TextField fx:id="proofField" accessibleText="Proof link or certificate ID" promptText="https:// or certificate number"
+                                       GridPane.columnSpan="2" GridPane.rowIndex="5"/>
+                        </GridPane>
+                        <Button text="Add achievement" onAction="#handleAddAchievement" styleClass="primary-button"/>
+                        <Label fx:id="formFeedback" managed="false" visible="false" wrapText="true"/>
+                    </VBox>
+                    <VBox spacing="12" styleClass="card">
+                        <Label fx:id="timelineTitle" text="Proof timeline" styleClass="card-title"/>
+                        <VBox fx:id="timelineBox" spacing="10"/>
+                    </VBox>
+                </VBox>
+
+                <VBox fx:id="summaryCard" spacing="14" styleClass="card" minWidth="0">
+                    <Label text="Export summary" styleClass="card-title"/>
+                    <FlowPane hgap="8" vgap="8">
+                        <Button fx:id="personalSummary" text="My portfolio" onAction="#handleGenerateStudentSummary" styleClass="goal-chip"/>
+                        <Button fx:id="collegeSummary" text="College evidence" onAction="#handleGenerateCollegeSummary" styleClass="goal-chip"/>
+                    </FlowPane>
+                    <TextArea fx:id="summaryArea" accessibleText="Summary preview" prefRowCount="18" editable="false" wrapText="true"
+                              style="-fx-font-family: 'Consolas'; -fx-font-size: 12px;"/>
+                    <Button text="Export as text file" onAction="#handleExportTxt" styleClass="primary-button" maxWidth="Infinity"/>
+                    <Label fx:id="exportFeedback" managed="false" visible="false" wrapText="true"/>
+                </VBox>
+            </FlowPane>
+        </VBox>
+    </StackPane>
+</ScrollPane>

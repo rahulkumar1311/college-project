@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fx:id="rootScroll" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.rahul.jodaan.controller.MatchController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-pane">
+    <StackPane alignment="TOP_CENTER">
+        <VBox spacing="24" maxWidth="1240" minWidth="0" style="-fx-padding: 24 32 44 32;">
+
+            <!-- Editorial Header + Goal Chips + Booking Actions -->
+            <VBox spacing="16">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS">
+                        <Label text="Mentors and teammates" wrapText="true" styleClass="page-title"/>
+                        <Label fx:id="introLabel" text="Choose a goal to find mentors and teammates across colleges."
+                               wrapText="true" styleClass="body-text"/>
+                    </VBox>
+                    <Button fx:id="myBookingsButton" text="My bookings" onAction="#handleOpenMyBookings" styleClass="primary-button" minWidth="-Infinity"/>
+                    <Button fx:id="manageSlotsButton" text="Manage sessions" onAction="#handleOpenMentorManager" styleClass="secondary-button" minWidth="-Infinity"/>
+                </HBox>
+                <FlowPane fx:id="goalChipsPane" hgap="10" vgap="10"/>
+                <FlowPane fx:id="filters" hgap="10" vgap="10" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="mentorTypeFilter" prefWidth="238" accessibleText="Mentor type"/>
+                    <ComboBox fx:id="mentorPriceFilter" prefWidth="158" accessibleText="Session price"/>
+                    <ComboBox fx:id="mentorLangFilter" prefWidth="166" accessibleText="Mentor language"/>
+                    <Button fx:id="clearFilters" text="Reset filters" onAction="#resetFilters" styleClass="secondary-button"/>
+                </FlowPane>
+            </VBox>
+
+            <!-- Mentors Grid -->
+            <VBox fx:id="mentorSection" spacing="14">
+                <Label text="Recommended mentors" styleClass="section-title"/>
+                <FlowPane fx:id="mentorsGrid" hgap="20" vgap="20"/>
+            </VBox>
+
+            <!-- Teammates Grid -->
+            <VBox fx:id="teammateSection" spacing="14">
+                <Label fx:id="teammatesHeading" text="Hackathon teammates" styleClass="section-title"/>
+                <FlowPane fx:id="teammatesGrid" hgap="20" vgap="20"/>
+            </VBox>
+
+            <!-- Sent & Received Requests -->
+            <VBox spacing="12" styleClass="card">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Sent &amp; received requests" styleClass="card-title" HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="requestFeedbackLabel" text="" style="-fx-text-fill: -jd-good; -fx-font-weight: 600; -fx-font-size: 12.5px;"/>
+                </HBox>
+                <VBox fx:id="requestsContainer" spacing="10"/>
+            </VBox>
+        </VBox>
+    </StackPane>
+</ScrollPane>

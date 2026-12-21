@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.rahul.jodaan.controller.MainController" styleClass="app-shell">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16" styleClass="top-nav" fx:id="navigation">
+            <Button text="Jodaan" onAction="#showDashboard" styleClass="brand-title" graphicTextGap="8"
+                    accessibleText="Jodaan dashboard" minWidth="-Infinity">
+                <graphic><Pane fx:id="navLogo" prefWidth="32" prefHeight="32" minWidth="32"/></graphic>
+            </Button>
+            <HBox alignment="CENTER_LEFT" spacing="3">
+                <Button fx:id="navDashboard" text="Dashboard" onAction="#showDashboard" minWidth="-Infinity" styleClass="nav-item"/>
+                <Button fx:id="navOpportunities" text="Opportunities" onAction="#showOpportunities" minWidth="-Infinity" styleClass="nav-item"/>
+                <Button fx:id="navHackathons" text="Hackathons" onAction="#showHackathons" minWidth="-Infinity" styleClass="nav-item"/>
+                <Button fx:id="navInternships" text="Internships" onAction="#showInternships" minWidth="-Infinity" styleClass="nav-item"/>
+                <Button fx:id="navMentors" text="Mentors" onAction="#showMentorTeam" minWidth="-Infinity" styleClass="nav-item"/>
+                <Button fx:id="navResources" text="Resources" onAction="#showResources" minWidth="-Infinity" styleClass="nav-item"/>
+                <Button fx:id="navPortfolio" text="Portfolio" onAction="#showPortfolio" minWidth="-Infinity" styleClass="nav-item"/>
+                <MenuButton fx:id="moreMenuBtn" text="More" minWidth="-Infinity" styleClass="nav-more-menu">
+                    <items>
+                        <MenuItem fx:id="hackathonItem" text="Hackathons" onAction="#showHackathons"/>
+                        <MenuItem fx:id="internshipItem" text="Internships" onAction="#showInternships"/>
+                        <MenuItem text="Scam Shield" onAction="#showScamShield"/>
+                        <MenuItem text="Opportunity sources" onAction="#showSources"/>
+                        <MenuItem fx:id="adminItem" text="Admin insights" onAction="#showAdmin"/>
+                        <MenuItem text="Profile and settings" onAction="#showProfile"/>
+                        <SeparatorMenuItem/>
+                        <MenuItem text="Sign out" onAction="#handleLogout"/>
+                    </items>
+                </MenuButton>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox alignment="CENTER_RIGHT" spacing="10">
+                <Button fx:id="searchButton" onAction="#searchOpportunities" styleClass="nav-icon"
+                        accessibleText="Search opportunities">
+                    <graphic><SVGPath content="M15 8 A7 7 0 1 1 1 8 A7 7 0 1 1 15 8 M13 13 L19 19" styleClass="nav-glyph"/></graphic>
+                </Button>
+                <Button fx:id="notificationBtn" onAction="#handleShowNotifications" minWidth="-Infinity"
+                        styleClass="nav-icon" graphicTextGap="6">
+                    <graphic><SVGPath content="M3 12 L3 8 A6 6 0 1 1 15 8 L15 12 L17 15 L1 15 Z M7 18 Q9 20 11 18" styleClass="nav-glyph"/></graphic>
+                </Button>
+                <Button fx:id="avatarButton" onAction="#showProfile" accessibleText="Profile and settings" styleClass="avatar-circle"/>
+            </HBox>
+            <Rectangle fx:id="navIndicator" managed="false" mouseTransparent="true"
+                       height="3" arcWidth="3" arcHeight="3" styleClass="nav-indicator"/>
+        </HBox>
+    </top>
+    <center>
+        <StackPane minWidth="0" minHeight="0">
+            <StackPane fx:id="contentArea" minWidth="0" minHeight="0"/>
+            <StackPane fx:id="toastLayer" pickOnBounds="false" mouseTransparent="true" managed="false" visible="false"
+                       alignment="BOTTOM_RIGHT" style="-fx-padding: 0 28 24 0;">
+                <Label fx:id="toastLabel" styleClass="toast-banner" wrapText="true" maxWidth="480"/>
+            </StackPane>
+        </StackPane>
+    </center>
+</BorderPane>

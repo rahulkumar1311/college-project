@@ -1,0 +1,54 @@
+/* Keep the foreground steady while the artwork glides underneath it. */
+#heroCarouselContainer { -fx-background-color: -jd-ink; }
+.hero-scrim {
+    -fx-background-color: linear-gradient(to right, rgba(32,17,7,0.97), rgba(36,20,8,0.84) 35%, rgba(42,23,10,0.18) 76%, transparent),
+                           linear-gradient(to top, rgba(25,14,6,0.78), rgba(42,23,10,0.15) 38%, transparent 77%);
+}
+.hero-kicker { -fx-font-size: 12px; -fx-text-fill: -jd-butter; -fx-font-weight: bold; }
+.hero-rule { -fx-background-color: -jd-butter; }
+.feature-title { -fx-font-size: 37px; -fx-text-fill: -jd-cream; -fx-font-weight: bold; }
+.feature-meta { -fx-font-size: 15px; -fx-text-fill: -jd-cream; }
+.feature-summary { -fx-font-size: 14px; -fx-text-fill: -jd-cream; -fx-line-spacing: 3; }
+#heroDetailsBtn { -fx-background-color: -jd-butter; -fx-text-fill: -jd-ink; }
+#heroDetailsBtn:hover { -fx-background-color: -jd-cream; }
+#heroSaveBtn {
+    -fx-background-color: rgba(42,28,18,0.58);
+    -fx-border-color: rgba(251,244,226,0.62);
+    -fx-text-fill: -jd-cream;
+}
+#heroSaveBtn .nav-glyph { -fx-stroke: -jd-cream; }
+#heroSaveBtn:hover { -fx-background-color: -jd-ink; }
+#heroSaveBtn:tracked { -fx-opacity: 1; -fx-border-color: -jd-butter; -fx-text-fill: -jd-butter; }
+#heroSaveBtn:tracked .nav-glyph { -fx-stroke: -jd-butter; -fx-fill: -jd-butter; }
+#heroCarouselContainer .button:focus-visible { -fx-border-color: -jd-cream; }
+.slide-counter { -fx-text-fill: -jd-cream; -fx-font-size: 14px; -fx-padding: 0 6; -fx-font-weight: bold; }
+#slideProgress { -fx-stroke: -jd-butter; }
+#pauseButton { -fx-font-size: 13px; -fx-background-color: -jd-cocoa; -fx-text-fill: -jd-cream; }
+#pauseButton:hover { -fx-background-color: -jd-ink; }
+
+.row-title { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -jd-cocoa; }
+.row-link {
+    -fx-background-color: transparent; -fx-text-fill: -jd-cocoa;
+    -fx-font-size: 13px; -fx-font-weight: bold; -fx-cursor: hand;
+}
+.row-link:hover { -fx-underline: true; }
+.row-header .carousel-arrow-btn { -fx-min-width: 32; -fx-min-height: 32; -fx-max-height: 32; -fx-max-width: 32; }
+.row-header .carousel-arrow-btn:disabled { -fx-opacity: 0.4; }
+.poster-card { -fx-effect: none; }
+.poster-card:focused { -fx-border-insets: 0; -fx-border-color: -jd-cocoa; }
+.poster-card .compact-secondary-button { -fx-padding: 4 11; }
+.listing-card .compact-secondary-button:tracked .nav-glyph { -fx-fill: -jd-cocoa; }
+.pick-title { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -jd-ink; }
+.pick-score { -fx-text-fill: -jd-good; -fx-font-size: 12px; -fx-font-weight: bold; }
+.pick-scrim {
+    -fx-background-color: linear-gradient(to top, #1F120A, rgba(32,17,8,0.89) 28%, rgba(31,17,7,0.55) 51%, transparent 79%);
+}
+.pick-caption .pick-title, .pick-label { -fx-text-fill: -jd-cream; }
+.pick-label { -fx-font-size: 12px; }
+.pick-caption .pick-score { -fx-text-fill: -jd-butter; }
+.pick-rank, .pick-type, .listing-source {
+    -fx-background-color: -jd-cream; -fx-text-fill: -jd-cocoa; -fx-background-radius: 999;
+    -fx-padding: 4 10; -fx-font-size: 12px; -fx-font-weight: bold;
+}
+.pick-rank { -fx-background-color: -jd-butter; -fx-font-size: 13px; }
+.listing-source { -fx-font-size: 11px; }

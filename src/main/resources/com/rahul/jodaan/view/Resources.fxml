@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.rahul.jodaan.controller.ResourceController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-pane">
+    <StackPane alignment="TOP_CENTER">
+        <VBox spacing="18" maxWidth="1240" style="-fx-padding: 24 32 44 32;">
+            <VBox spacing="4">
+                <Label text="Campus resources" wrapText="true" styleClass="page-title"/>
+                <Label text="Find lab equipment, faculty sessions, books and more from partner colleges."
+                       wrapText="true" styleClass="body-text"/>
+            </VBox>
+
+            <FlowPane hgap="12" vgap="10" alignment="CENTER_LEFT">
+                <ComboBox fx:id="categoryFilter" accessibleText="Filter by category" prefWidth="210"/>
+                <ComboBox fx:id="collegeFilter" accessibleText="Filter by college" prefWidth="330"/>
+                <Button fx:id="clearFilters" text="Clear filters" onAction="#handleClearFilters" styleClass="secondary-button"/>
+                <Label fx:id="resultCount" styleClass="card-subtitle"/>
+            </FlowPane>
+
+            <Label fx:id="feedbackLabel" wrapText="true" visible="false" managed="false"/>
+            <TilePane fx:id="resourcesGrid" prefColumns="3" hgap="16" vgap="16" minWidth="0"/>
+            <VBox fx:id="requestPanel" spacing="12" styleClass="card">
+                <Label fx:id="requestHeading" text="My requests" styleClass="card-title"/>
+                <VBox fx:id="requestsBox" spacing="10"/>
+            </VBox>
+        </VBox>
+    </StackPane>
+</ScrollPane>

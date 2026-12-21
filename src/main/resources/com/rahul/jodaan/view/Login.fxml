@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<GridPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="com.rahul.jodaan.controller.LoginController"
+          styleClass="login-page" stylesheets="@../css/login.css">
+    <columnConstraints>
+        <ColumnConstraints percentWidth="52"/>
+        <ColumnConstraints percentWidth="48"/>
+    </columnConstraints>
+    <rowConstraints><RowConstraints percentHeight="100"/></rowConstraints>
+
+    <StackPane fx:id="campusPhoto">
+        <Region styleClass="photo-shade"/>
+        <VBox styleClass="campus-caption" alignment="BOTTOM_LEFT">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Pane fx:id="logoContainer" prefWidth="38" prefHeight="38" maxHeight="38"/>
+                <Label text="Jodaan" styleClass="wordmark"/>
+            </HBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <HBox fx:id="campusKicker" alignment="CENTER_LEFT" spacing="12" styleClass="campus-kicker">
+                <Region prefHeight="3" maxHeight="3" prefWidth="32" styleClass="accent-line"/>
+                <Label text="BIHAR  /  ENGINEERING NETWORK"/>
+            </HBox>
+            <Label fx:id="campusHeadline" text="Right student." styleClass="campus-headline"/>
+            <Label fx:id="campusTagline" text="Right opportunity. Right match." styleClass="campus-headline"/>
+            <Label fx:id="campusCopy" text="Find internships, build a hackathon team and meet mentors across Bihar’s engineering colleges."
+                   maxWidth="425" wrapText="true" styleClass="campus-copy"/>
+        </VBox>
+    </StackPane>
+
+    <ScrollPane fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER" focusTraversable="false"
+                GridPane.columnIndex="1">
+        <StackPane styleClass="sign-in-pane">
+            <VBox fx:id="loginCard" maxWidth="396" maxHeight="-Infinity" spacing="18">
+                <VBox spacing="5">
+                    <Label text="Welcome back" styleClass="page-title"/>
+                    <Label text="Sign in to your Jodaan account." styleClass="body-text"/>
+                </VBox>
+                <HBox fx:id="rememberedChipBox" alignment="CENTER_LEFT" spacing="10" styleClass="remembered-account"
+                      visible="false" managed="false">
+                    <Label fx:id="remInitialsLbl" styleClass="avatar-circle"/>
+                    <VBox spacing="1" HBox.hgrow="ALWAYS" minWidth="0">
+                        <Label fx:id="remNameLbl" styleClass="field-label"/>
+                        <Label fx:id="remEmailLbl" styleClass="muted-text"/>
+                    </VBox>
+                    <Button text="Use account" onAction="#handleUseRemembered" minWidth="-Infinity" styleClass="compact-secondary-button"/>
+                    <Button text="×" accessibleText="Forget this account" minWidth="-Infinity" onAction="#handleRemoveRemembered"
+                            styleClass="forget-button"><tooltip><Tooltip text="Forget this account"/></tooltip></Button>
+                </HBox>
+                <VBox spacing="8">
+                    <Label text="College email or registration number" styleClass="field-label"/>
+                    <TextField fx:id="emailField" promptText="Enter your email or registration number"
+                               accessibleText="College email or registration number"/>
+                </VBox>
+                <VBox spacing="8">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Password" styleClass="field-label"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Hyperlink text="Forgot password?" onAction="#handleForgotPassword"/>
+                    </HBox>
+                    <StackPane alignment="CENTER_RIGHT" styleClass="password-input">
+                        <PasswordField fx:id="passwordField" promptText="Enter your password" accessibleText="Password"/>
+                        <TextField fx:id="passwordVisibleField" promptText="Enter your password" accessibleText="Visible password"
+                                   visible="false" managed="false"/>
+                        <Button fx:id="togglePassBtn" text="Show" onAction="#handleTogglePassword" styleClass="reveal-button"/>
+                    </StackPane>
+                    <Label fx:id="statusLabel" styleClass="form-error" wrapText="true"/>
+                </VBox>
+                <Button fx:id="loginBtn" text="Sign in" onAction="#handleCredentialLogin"
+                        maxWidth="Infinity" styleClass="primary-button"/>
+                <HBox alignment="CENTER" spacing="6">
+                    <Label text="New student?" styleClass="card-subtitle"/>
+                    <Hyperlink text="Activate account" onAction="#handleStudentActivation"/>
+                </HBox>
+                <Separator/>
+                <HBox alignment="CENTER_LEFT" spacing="8">
+                    <Hyperlink text="Apply as a mentor" onAction="#handleMentorApply"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Hyperlink text="Sign-in help" onAction="#handleHelp"/>
+                </HBox>
+                <HBox fx:id="demoBar" alignment="CENTER_LEFT" spacing="8" styleClass="demo-mode">
+                    <Circle radius="3.5" fill="#F5B544"/>
+                    <VBox spacing="1">
+                        <Label text="Demo mode" styleClass="field-label"/>
+                        <Label text="Simulated OTP" styleClass="muted-text"/>
+                    </VBox>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="studentDemoBtn" text="Student demo" minWidth="-Infinity"
+                            onAction="#handleStudentDemo" styleClass="compact-secondary-button"/>
+                    <Button fx:id="mentorDemoBtn" text="Mentor demo" minWidth="-Infinity"
+                            onAction="#handleMentorDemo" styleClass="compact-secondary-button"/>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </ScrollPane>
+</GridPane>

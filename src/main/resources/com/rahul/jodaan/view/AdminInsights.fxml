@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fx:id="adminScroll" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.rahul.jodaan.controller.AdminController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-pane">
+    <StackPane alignment="TOP_CENTER">
+        <VBox spacing="20" maxWidth="1200" minWidth="0" style="-fx-padding: 26 28 36 28;">
+
+            <HBox spacing="16" alignment="CENTER_LEFT">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Admin insights" styleClass="page-title"/>
+                    <Label text="Explore skill demand, mentoring needs and opportunity trends across colleges."
+                           wrapText="true" styleClass="body-text"/>
+                </VBox>
+                <Button text="Campus operations ↓" onAction="#showOperations" styleClass="secondary-button" minWidth="-Infinity"/>
+            </HBox>
+
+            <!-- Ecosystem Gap Insights -->
+            <VBox spacing="8" styleClass="soft-box">
+                <Label text="Where students need support" styleClass="card-title"/>
+                <VBox fx:id="insightsBox" spacing="5"/>
+            </VBox>
+
+            <!-- Row 1 Charts -->
+            <HBox spacing="20">
+                <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="540" minWidth="0">
+                    <Label text="Most demanded skills" styleClass="card-title"/>
+                    <BarChart fx:id="skillsBarChart" prefHeight="280" minWidth="0" animated="false" legendVisible="false">
+                        <xAxis><NumberAxis label="Opportunities"/></xAxis>
+                        <yAxis><CategoryAxis/></yAxis>
+                    </BarChart>
+                </VBox>
+
+                <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="540" minWidth="0">
+                    <Label text="Opportunity types" styleClass="card-title"/>
+                    <PieChart fx:id="typesPieChart" prefHeight="280" minWidth="0" animated="false" legendVisible="false"/>
+                </VBox>
+            </HBox>
+
+            <!-- Row 2 Charts -->
+            <HBox spacing="20">
+                <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="540" minWidth="0">
+                    <Label text="Mentor demand by branch" styleClass="card-title"/>
+                    <BarChart fx:id="branchBarChart" prefHeight="280" minWidth="0" animated="false" legendVisible="false">
+                        <xAxis><NumberAxis label="Students"/></xAxis>
+                        <yAxis><CategoryAxis/></yAxis>
+                    </BarChart>
+                </VBox>
+
+                <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="540" minWidth="0">
+                    <Label text="Saves and applications over time" styleClass="card-title"/>
+                    <LineChart fx:id="applicationsLineChart" prefHeight="280" minWidth="0" animated="false" legendVisible="false">
+                        <xAxis><CategoryAxis tickLabelRotation="-35"/></xAxis>
+                        <yAxis><NumberAxis label="Listings tracked"/></yAxis>
+                    </LineChart>
+                </VBox>
+            </HBox>
+
+            <!-- Row 3 Charts: Source-wise Opportunities + AvsarRank ML Feature Importance -->
+            <HBox spacing="20">
+                <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="540" minWidth="0">
+                    <Label text="Imported listings by source" styleClass="card-title"/>
+                    <BarChart fx:id="sourceBarChart" prefHeight="280" minWidth="0" animated="false" legendVisible="false">
+                        <xAxis><NumberAxis label="Listings"/></xAxis>
+                        <yAxis><CategoryAxis/></yAxis>
+                    </BarChart>
+                </VBox>
+
+                <VBox spacing="8" styleClass="card" HBox.hgrow="ALWAYS" prefWidth="540" minWidth="0">
+                    <Label text="Top factors in AvsarRank" styleClass="card-title"/>
+                    <BarChart fx:id="featureImportanceChart" prefHeight="280" minWidth="0" animated="false" legendVisible="false">
+                        <xAxis><NumberAxis label="Feature importance (%)"/></xAxis>
+                        <yAxis><CategoryAxis/></yAxis>
+                    </BarChart>
+                </VBox>
+            </HBox>
+
+            <!-- Campus Trust Gate & Operations -->
+            <VBox spacing="14" styleClass="card">
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="Campus operations" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="importRosterBtn" text="Import student roster" onAction="#handleImportRosterCsv" styleClass="primary-button"/>
+                </HBox>
+                <Label fx:id="adminOpStatus" text="" wrapText="true" styleClass="card-subtitle"/>
+
+                <TabPane tabClosingPolicy="UNAVAILABLE" prefHeight="388" minWidth="0">
+                    <Tab text="Mentor applications">
+                        <ScrollPane fitToWidth="true"><VBox fx:id="mentorApprovalsBox" spacing="8" style="-fx-padding: 12;"/></ScrollPane>
+                    </Tab>
+                    <Tab text="Student accounts">
+                        <VBox spacing="10" style="-fx-padding: 12;">
+                            <TextField fx:id="studentFilter" promptText="Search by student name, email, college or registration number"
+                                       accessibleText="Search student accounts"/>
+                            <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" minHeight="0"><VBox fx:id="studentsControlBox" spacing="8"/></ScrollPane>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Payments and refunds">
+                        <ScrollPane fitToWidth="true"><VBox fx:id="paymentsOverviewBox" spacing="8" style="-fx-padding: 12;"/></ScrollPane>
+                    </Tab>
+                    <Tab text="Reviews">
+                        <ScrollPane fitToWidth="true"><VBox fx:id="reviewModerationBox" spacing="8" style="-fx-padding: 12;"/></ScrollPane>
+                    </Tab>
+                    <Tab text="Audit log">
+                        <ScrollPane fitToWidth="true"><VBox fx:id="auditLogBox" spacing="6" style="-fx-padding: 12;"/></ScrollPane>
+                    </Tab>
+                </TabPane>
+            </VBox>
+        </VBox>
+    </StackPane>
+</ScrollPane>

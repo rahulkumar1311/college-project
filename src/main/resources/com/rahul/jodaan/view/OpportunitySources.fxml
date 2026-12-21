@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.rahul.jodaan.controller.OpportunitySourcesController"
+            fitToWidth="true" hbarPolicy="NEVER" styleClass="scroll-pane">
+    <StackPane alignment="TOP_CENTER">
+        <VBox spacing="22" maxWidth="1240" style="-fx-padding: 24 32 44 32;">
+
+            <!-- Editorial Header -->
+            <HBox spacing="14" alignment="BOTTOM_LEFT">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Opportunity sources" wrapText="true" styleClass="page-title"/>
+                    <Label text="Refresh live listings, import local files and see how AvsarRank scores opportunities."
+                           wrapText="true" styleClass="body-text"/>
+                </VBox>
+            </HBox>
+
+            <!-- Live Opportunity Engine Sync & Connectors -->
+            <VBox spacing="12" styleClass="card">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Live listings" styleClass="card-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <ProgressIndicator fx:id="syncSpinner" prefWidth="22" prefHeight="22" visible="false"/>
+                    <Button fx:id="syncAllBtn" text="Sync sources" onAction="#handleSyncAllLive" minWidth="-Infinity" styleClass="primary-button"/>
+                </HBox>
+                <Label fx:id="liveSyncSummaryLabel" text="Sync jobs, internships and competitions from approved feeds and company job boards."
+                       wrapText="true" styleClass="card-subtitle"/>
+                <HBox fx:id="publishingActions" spacing="10">
+                    <Button text="Add Company ATS Board" onAction="#handleAddCompanyBoard" styleClass="compact-secondary-button"/>
+                    <Button text="Add Permitted RSS/JSON Feed" onAction="#handleAddPermittedFeed" styleClass="compact-secondary-button"/>
+                    <Button text="Submit / Paste Listing" onAction="#handleManualListingSubmit" styleClass="compact-secondary-button"/>
+                </HBox>
+                <VBox fx:id="liveSyncRunsBox" spacing="6"/>
+            </VBox>
+
+            <!-- Import & Deduplication Card -->
+            <VBox spacing="12" styleClass="card">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="Import listings" styleClass="card-title"/>
+                </HBox>
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <ComboBox fx:id="importSourceCombo" prefWidth="260" minWidth="220"/>
+                    <Button text="Import CSV" onAction="#handleImportCsv" minWidth="-Infinity" styleClass="primary-button"/>
+                    <Button text="Import JSON" onAction="#handleImportJson" minWidth="-Infinity" styleClass="secondary-button"/>
+                    <Button text="Save Sample Templates" onAction="#handleExportTemplates" minWidth="-Infinity" styleClass="compact-secondary-button"/>
+                </HBox>
+                <Label fx:id="importSummaryLabel" text="Select a source and import a local CSV or JSON file. Sample snapshots are pre-loaded below."
+                       wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: -jd-good; -fx-font-weight: 600;"/>
+            </VBox>
+
+            <!-- AvsarRank ML Model Info & Comparison -->
+            <VBox spacing="12" styleClass="card">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="AvsarRank model performance" styleClass="card-title"/>
+                </HBox>
+                <HBox spacing="20">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="soft-box">
+                        <Label text="Model Comparison &amp; Per-Class Metrics" style="-fx-font-weight: 600; -fx-font-size: 13px;"/>
+                        <Label fx:id="mlMetricsLabel" text="" wrapText="true" style="-fx-font-size: 12.5px;"/>
+                    </VBox>
+                    <VBox spacing="6" prefWidth="360" minWidth="300" styleClass="soft-box">
+                        <Label text="Confusion Matrix &amp; Top Features" style="-fx-font-weight: 600; -fx-font-size: 13px;"/>
+                        <Label fx:id="mlMatrixLabel" text="" wrapText="true" style="-fx-font-family: 'Consolas', monospace; -fx-font-size: 12px;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Deduplicated Imported Snapshots -->
+            <VBox spacing="12" styleClass="card">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Imported &amp; Deduplicated Snapshots" styleClass="card-title" HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="dedupStatsLabel" text="0 primary" minWidth="-Infinity" styleClass="badge-neutral"/>
+                </HBox>
+                <VBox fx:id="importedListBox" spacing="10"/>
+            </VBox>
+
+            <!-- 23 Opportunity Sources Registry Grid -->
+            <VBox spacing="12">
+                <HBox alignment="CENTER_LEFT">
+                    <Label fx:id="registryHeading" styleClass="section-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="categoryFilter" prefWidth="260" accessibleText="Filter sources by category"/>
+                </HBox>
+                <FlowPane fx:id="sourcesGrid" hgap="16" vgap="16"/>
+            </VBox>
+
+            <!-- Recent Import Batches -->
+            <VBox spacing="10" styleClass="card">
+                <Label text="Import Batch History" styleClass="card-title"/>
+                <VBox fx:id="batchesBox" spacing="8"/>
+            </VBox>
+        </VBox>
+    </StackPane>
+</ScrollPane>
