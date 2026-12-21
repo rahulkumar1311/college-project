@@ -3,12 +3,12 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.Circle?>
 
-<GridPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+<GridPane fx:id="loginRoot" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
           fx:controller="com.rahul.jodaan.controller.LoginController"
           styleClass="login-page" stylesheets="@../css/login.css">
     <columnConstraints>
-        <ColumnConstraints percentWidth="52"/>
-        <ColumnConstraints percentWidth="48"/>
+        <ColumnConstraints fx:id="photoCol" percentWidth="52"/>
+        <ColumnConstraints fx:id="formCol" percentWidth="48"/>
     </columnConstraints>
     <rowConstraints><RowConstraints percentHeight="100"/></rowConstraints>
 

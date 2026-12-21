@@ -17,6 +17,8 @@ import javafx.fxml.FXML;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Region;
@@ -35,6 +37,9 @@ import java.util.logging.Logger;
 public class LoginController {
     private static final Logger LOG = Logger.getLogger(LoginController.class.getName());
 
+    @FXML private GridPane loginRoot;
+    @FXML private ColumnConstraints photoCol;
+    @FXML private ColumnConstraints formCol;
     @FXML private Pane logoContainer;
     @FXML private StackPane campusPhoto;
     @FXML private HBox campusKicker;
@@ -72,6 +77,10 @@ public class LoginController {
     @FXML
     public void initialize() {
         logoContainer.getChildren().setAll(JodaanLogo.create(38));
+        if (loginRoot != null && photoCol != null && formCol != null) {
+            loginRoot.widthProperty().addListener((obs, ov, nv) -> applyLoginBreakpoint(nv.doubleValue()));
+            applyLoginBreakpoint(loginRoot.getWidth());
+        }
         CoverImage photo = new CoverImage();
         photo.setImage(AppContext.opportunityImages().loadLocalOrFallback(
                 "/com/rahul/jodaan/images/posters/hero-mentor.png", "Mentors"));
@@ -168,6 +177,20 @@ public class LoginController {
 
     private TextField activePassword() {
         return passwordVisibleField.isVisible() ? passwordVisibleField : passwordField;
+    }
+
+    private void applyLoginBreakpoint(double width) {
+        if (width <= 0) return;
+        boolean mobile = width < 780;
+        campusPhoto.setVisible(!mobile);
+        campusPhoto.setManaged(!mobile);
+        photoCol.setPercentWidth(mobile ? 0 : 52);
+        formCol.setPercentWidth(mobile ? 100 : 48);
+        if (mobile) {
+            if (!loginRoot.getStyleClass().contains("compact-login")) loginRoot.getStyleClass().add("compact-login");
+        } else {
+            loginRoot.getStyleClass().remove("compact-login");
+        }
     }
 
     @FXML

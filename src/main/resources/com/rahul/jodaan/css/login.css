@@ -20,6 +20,7 @@
     -fx-padding: 16 0 0 0;
 }
 .sign-in-pane { -fx-padding: 28 32; }
+.login-page.compact-login .sign-in-pane { -fx-padding: 18 16; }
 .sign-in-pane .page-title { -fx-font-size: 38px; }
 .sign-in-pane .body-text { -fx-text-fill: -jd-muted; -fx-font-size: 15px; }
 .login-page .field-label { -fx-text-fill: -jd-ink; -fx-font-size: 13px; -fx-font-weight: bold; }
