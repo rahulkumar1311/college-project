@@ -17,6 +17,7 @@ public final class AppContext {
     private static final AnalyticsService ANALYTICS_SERVICE = new AnalyticsService();
     private static final OpportunityImportService IMPORT_SERVICE = new OpportunityImportService();
     private static final AvsarRankService AVSAR_RANK_SERVICE = new AvsarRankService();
+    private static final AvsarSimulatorService AVSAR_SIMULATOR_SERVICE = new AvsarSimulatorService();
     private static final UserRepository USER_REPOSITORY = new UserRepository();
     private static final SourceRepository SOURCE_REPOSITORY = new SourceRepository();
     private static final ImageAssetService IMAGE_ASSET_SERVICE = new ImageAssetService();
@@ -61,6 +62,7 @@ public final class AppContext {
     public static AnalyticsService analytics() { return ANALYTICS_SERVICE; }
     public static OpportunityImportService imports() { return IMPORT_SERVICE; }
     public static AvsarRankService avsarRank() { return AVSAR_RANK_SERVICE; }
+    public static AvsarSimulatorService avsarSimulator() { return AVSAR_SIMULATOR_SERVICE; }
     public static UserRepository users() { return USER_REPOSITORY; }
     public static SourceRepository sources() { return SOURCE_REPOSITORY; }
     public static ImageAssetService images() { return IMAGE_ASSET_SERVICE; }
