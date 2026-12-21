@@ -71,6 +71,7 @@ public class DatabaseManager {
                 }
             }
             ensureDemoOpportunities(conn);
+            ensureUpcomingMentorSlots(conn);
             ensureAll38BeuColleges(conn);
             ensureStudentRosterEntry(conn, "Government Engineering College, Jamui", "25155133021",
                     "Rahul Kumar", "rahul.25155133021@gecjamui.ac.in", "CSE", 1, "A");
@@ -85,6 +86,7 @@ public class DatabaseManager {
             try (Statement st = conn.createStatement()) {
                 st.execute("PRAGMA foreign_keys = OFF;");
                 String[] tables = {
+                        "learning_milestones", "learning_plans",
                         "ml_predictions", "student_opportunity_feedback", "eligibility_evidence",
                         "opportunity_eligibility", "opportunity_sources_link", "source_sync_runs",
                         "permitted_feeds", "company_watchlist",
@@ -770,6 +772,37 @@ public class DatabaseManager {
                     UNIQUE (student_id, opportunity_id)
                 )
             """);
+
+            // Avsar Simulator: Persistent Learning Plans & Milestones (additive, idempotent)
+            st.execute("""
+                CREATE TABLE IF NOT EXISTS learning_plans (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    user_id INTEGER NOT NULL,
+                    skill_name TEXT NOT NULL,
+                    start_date TEXT NOT NULL,
+                    target_date TEXT NOT NULL,
+                    status TEXT NOT NULL DEFAULT 'ACTIVE',
+                    related_opportunities_count INTEGER NOT NULL DEFAULT 0,
+                    notes TEXT,
+                    created_at TEXT NOT NULL,
+                    updated_at TEXT NOT NULL,
+                    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+                )
+            """);
+            st.execute("CREATE INDEX IF NOT EXISTS idx_learning_plans_user_status ON learning_plans(user_id, status)");
+
+            st.execute("""
+                CREATE TABLE IF NOT EXISTS learning_milestones (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    plan_id INTEGER NOT NULL,
+                    title TEXT NOT NULL,
+                    due_date TEXT,
+                    completed INTEGER NOT NULL DEFAULT 0,
+                    sort_order INTEGER NOT NULL DEFAULT 0,
+                    FOREIGN KEY (plan_id) REFERENCES learning_plans(id) ON DELETE CASCADE
+                )
+            """);
+            st.execute("CREATE INDEX IF NOT EXISTS idx_learning_milestones_plan ON learning_milestones(plan_id, sort_order)");
 
             // Role-Based Profile extensions
             ensureColumn(conn, "student_profiles", "headline", "TEXT");
@@ -2025,6 +2058,55 @@ public class DatabaseManager {
             ps.setInt(16, totalReviews);
             ps.setInt(17, completed);
             ps.executeUpdate();
+        }
+    }
+
+    private static void ensureUpcomingMentorSlots(Connection conn) throws SQLException {
+        String today = LocalDate.now().toString();
+        String nowTs = LocalDateTime.now().toString();
+        String mentorSql = """
+                SELECT m.id, m.expertise,
+                       COALESCE(mp.price_inr, 0) AS price_inr,
+                       COALESCE(mp.topics, m.expertise) AS topics
+                FROM mentors m
+                LEFT JOIN mentor_profiles mp ON mp.user_id = m.user_id
+                WHERE mp.verified_status IS NULL OR mp.verified_status = 'APPROVED'
+                """;
+        java.util.List<Object[]> mentorsToSeed = new java.util.ArrayList<>();
+        try (Statement st = conn.createStatement();
+             ResultSet rs = st.executeQuery(mentorSql)) {
+            while (rs.next()) {
+                int mentorId = rs.getInt("id");
+                int price = rs.getInt("price_inr");
+                String topics = rs.getString("topics");
+                String expertise = rs.getString("expertise");
+                try (PreparedStatement chk = conn.prepareStatement(
+                        "SELECT COUNT(*) FROM mentor_availability_slots WHERE mentor_id = ? AND status = 'AVAILABLE' AND slot_date >= ?")) {
+                    chk.setInt(1, mentorId);
+                    chk.setString(2, today);
+                    try (ResultSet crs = chk.executeQuery()) {
+                        if (crs.next() && crs.getInt(1) == 0) {
+                            mentorsToSeed.add(new Object[]{mentorId, price, topics != null && !topics.isBlank() ? topics : expertise});
+                        }
+                    }
+                }
+            }
+        }
+        for (Object[] row : mentorsToSeed) {
+            int mentorId = (int) row[0];
+            int price = (int) row[1];
+            String topic = (String) row[2];
+            if (topic != null && topic.contains(",")) {
+                topic = topic.split(",")[0].trim() + " Guidance";
+            } else if (topic == null || topic.isBlank()) {
+                topic = "Career & Project Mentorship";
+            }
+            insertSlot(conn, mentorId, LocalDate.now().plusDays(1).toString(), "18:00", "18:45", 45,
+                    "Online", "https://meet.jodaan.demo/session-" + mentorId, topic, 1, price, "AVAILABLE", nowTs);
+            insertSlot(conn, mentorId, LocalDate.now().plusDays(2).toString(), "19:00", "19:45", 45,
+                    "Online", "https://meet.jodaan.demo/session-" + mentorId, "Resume & Interview Prep", 1, price, "AVAILABLE", nowTs);
+            insertSlot(conn, mentorId, LocalDate.now().plusDays(4).toString(), "17:00", "17:45", 45,
+                    "Hybrid", "Campus Innovation Room / Online", topic + " (Q&A)", 1, price, "AVAILABLE", nowTs);
         }
     }
 
