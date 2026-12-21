@@ -18,6 +18,8 @@ public final class AppContext {
     private static final OpportunityImportService IMPORT_SERVICE = new OpportunityImportService();
     private static final AvsarRankService AVSAR_RANK_SERVICE = new AvsarRankService();
     private static final AvsarSimulatorService AVSAR_SIMULATOR_SERVICE = new AvsarSimulatorService();
+    private static final SkillRecommendationService SKILL_RECOMMENDATION_SERVICE = new SkillRecommendationService();
+    private static final LearningPlanService LEARNING_PLAN_SERVICE = new LearningPlanService();
     private static final UserRepository USER_REPOSITORY = new UserRepository();
     private static final SourceRepository SOURCE_REPOSITORY = new SourceRepository();
     private static final ImageAssetService IMAGE_ASSET_SERVICE = new ImageAssetService();
@@ -63,6 +65,8 @@ public final class AppContext {
     public static OpportunityImportService imports() { return IMPORT_SERVICE; }
     public static AvsarRankService avsarRank() { return AVSAR_RANK_SERVICE; }
     public static AvsarSimulatorService avsarSimulator() { return AVSAR_SIMULATOR_SERVICE; }
+    public static SkillRecommendationService skillRecommendations() { return SKILL_RECOMMENDATION_SERVICE; }
+    public static LearningPlanService learningPlans() { return LEARNING_PLAN_SERVICE; }
     public static UserRepository users() { return USER_REPOSITORY; }
     public static SourceRepository sources() { return SOURCE_REPOSITORY; }
     public static ImageAssetService images() { return IMAGE_ASSET_SERVICE; }
