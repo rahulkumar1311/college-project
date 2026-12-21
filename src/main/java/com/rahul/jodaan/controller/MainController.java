@@ -150,6 +150,7 @@ public class MainController {
     @FXML public void showHackathons() { showOpportunitiesByType("Hackathon"); }
     @FXML public void showInternships() { showOpportunitiesByType("Internship"); }
     @FXML public void showSources() { loadView("OpportunitySources", moreMenuBtn); }
+    @FXML public void showAvsarSimulator() { loadView("AvsarSimulator", moreMenuBtn); }
     @FXML public void showScamShield() { loadView("ScamShield", moreMenuBtn); }
     @FXML public void showMentorTeam() { loadView("MentorTeam", navMentors); }
     @FXML public void showResources() { loadView("Resources", navResources); }

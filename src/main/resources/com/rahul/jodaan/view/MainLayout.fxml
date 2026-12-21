@@ -29,6 +29,7 @@
                         <MenuItem fx:id="mentorsItem" text="Mentors" onAction="#showMentorTeam"/>
                         <MenuItem fx:id="resourcesItem" text="Resources" onAction="#showResources"/>
                         <MenuItem fx:id="portfolioItem" text="Portfolio" onAction="#showPortfolio"/>
+                        <MenuItem text="Avsar Simulator" onAction="#showAvsarSimulator"/>
                         <MenuItem text="Scam Shield" onAction="#showScamShield"/>
                         <MenuItem text="Opportunity sources" onAction="#showSources"/>
                         <MenuItem fx:id="adminItem" text="Admin insights" onAction="#showAdmin"/>
