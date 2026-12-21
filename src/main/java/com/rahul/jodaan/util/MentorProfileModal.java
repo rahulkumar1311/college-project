@@ -96,6 +96,8 @@ public final class MentorProfileModal {
 
         Button reportBtn = new Button("Report");
         reportBtn.getStyleClass().add("compact-secondary-button");
+        reportBtn.setMinWidth(Region.USE_PREF_SIZE);
+        reportBtn.setMinHeight(Region.USE_PREF_SIZE);
         reportBtn.setOnAction(e -> {
             if (MainController.getInstance() != null) {
                 MainController.getInstance().showToast("Report submitted to College Admin / TPO audit queue.");
@@ -141,15 +143,19 @@ public final class MentorProfileModal {
         Label skTitle = new Label("Skills & Mentorship Topics");
         skTitle.setStyle("-fx-font-weight: bold; -fx-text-fill: -jd-cocoa; -fx-font-size: 13px;");
         FlowPane chips = new FlowPane(6, 6);
+        java.util.Set<String> seenSkills = new java.util.HashSet<>();
         for (String s : m.getSkills()) {
-            Label c = new Label(s);
-            c.getStyleClass().add("skill-chip");
-            chips.getChildren().add(c);
+            if (s != null && !s.isBlank() && seenSkills.add(s.trim().toLowerCase(java.util.Locale.ROOT))) {
+                Label c = new Label(s.trim());
+                c.getStyleClass().add("skill-chip");
+                chips.getChildren().add(c);
+            }
         }
         if (m.getTopics() != null) {
             for (String t : m.getTopics().split(",")) {
-                if (!t.isBlank()) {
-                    Label c = new Label(t.trim());
+                String trimmed = t.trim();
+                if (!trimmed.isBlank() && seenSkills.add(trimmed.toLowerCase(java.util.Locale.ROOT))) {
+                    Label c = new Label(trimmed);
                     c.getStyleClass().add("badge-neutral");
                     chips.getChildren().add(c);
                 }
@@ -442,6 +448,7 @@ public final class MentorProfileModal {
                 }
                 Button repBtn = new Button("Report");
                 repBtn.getStyleClass().add("compact-secondary-button");
+                repBtn.setMinWidth(Region.USE_PREF_SIZE);
                 repBtn.setOnAction(ev -> {
                     try {
                         AppContext.mentorBooking().reportReview(AppContext.auth().getCurrentUser(), r.getId(), "Reported by user");
