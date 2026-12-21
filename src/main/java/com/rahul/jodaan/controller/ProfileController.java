@@ -324,15 +324,6 @@ public class ProfileController {
     private void layoutCards(GridPane row, VBox first, VBox second) {
         row.setHgap(18);
         row.setVgap(18);
-        javafx.scene.layout.ColumnConstraints col1 = new javafx.scene.layout.ColumnConstraints();
-        col1.setPercentWidth(50);
-        col1.setHgrow(Priority.ALWAYS);
-        col1.setFillWidth(true);
-        javafx.scene.layout.ColumnConstraints col2 = new javafx.scene.layout.ColumnConstraints();
-        col2.setPercentWidth(50);
-        col2.setHgrow(Priority.ALWAYS);
-        col2.setFillWidth(true);
-        row.getColumnConstraints().setAll(col1, col2);
 
         first.setMaxWidth(Double.MAX_VALUE);
         first.setMaxHeight(Double.MAX_VALUE);
@@ -343,8 +334,39 @@ public class ProfileController {
         GridPane.setVgrow(first, Priority.ALWAYS);
         GridPane.setVgrow(second, Priority.ALWAYS);
 
-        row.add(first, 0, 0);
-        row.add(second, 1, 0);
+        Runnable applyCols = () -> {
+            boolean stack = row.getWidth() > 0 && row.getWidth() < 640;
+            row.getColumnConstraints().clear();
+            row.getChildren().clear();
+            if (stack) {
+                javafx.scene.layout.ColumnConstraints single = new javafx.scene.layout.ColumnConstraints();
+                single.setPercentWidth(100);
+                single.setHgrow(Priority.ALWAYS);
+                single.setFillWidth(true);
+                row.getColumnConstraints().add(single);
+                row.add(first, 0, 0);
+                row.add(second, 0, 1);
+            } else {
+                javafx.scene.layout.ColumnConstraints col1 = new javafx.scene.layout.ColumnConstraints();
+                col1.setPercentWidth(50);
+                col1.setHgrow(Priority.ALWAYS);
+                col1.setFillWidth(true);
+                javafx.scene.layout.ColumnConstraints col2 = new javafx.scene.layout.ColumnConstraints();
+                col2.setPercentWidth(50);
+                col2.setHgrow(Priority.ALWAYS);
+                col2.setFillWidth(true);
+                row.getColumnConstraints().addAll(col1, col2);
+                row.add(first, 0, 0);
+                row.add(second, 1, 0);
+            }
+        };
+
+        applyCols.run();
+        row.widthProperty().addListener((obs, ov, nv) -> {
+            boolean wasStacked = row.getColumnConstraints().size() == 1;
+            boolean shouldStack = nv.doubleValue() > 0 && nv.doubleValue() < 640;
+            if (wasStacked != shouldStack) applyCols.run();
+        });
     }
 
     private void renderStudentAboutTab(User u) {
