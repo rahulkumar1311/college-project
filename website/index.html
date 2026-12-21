@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jodaan — Right student. Right opportunity. Right match.</title>
+<meta name="description" content="Intelligent opportunity network for engineering students across all 38 BEU Bihar Government Engineering Colleges. Pure Java ML, Scam Shield, Campus Trust Gate, Mentors & Resources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,700..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F4E9CF;
+    --cream: #FBF4E2;
+    --surface: #FFFAEF;
+    --butter: #F1D58A;
+    --cocoa: #5A3418;
+    --ink: #2A1C12;
+    --muted: #715840;
+    --line: rgba(90,52,24,0.20);
+    --tint: rgba(90,52,24,0.08);
+    --good: #28624C;
+    --danger: #A33328;
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Figtree", "Segoe UI", system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  .display {
+    font-family: "Archivo", "Segoe UI", sans-serif;
+    font-weight: 900;
+    font-stretch: 72%;
+    line-height: 0.96;
+    letter-spacing: -0.015em;
+    color: var(--cocoa);
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* Navbar */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(251,244,226,0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: "Archivo", sans-serif;
+    font-weight: 900;
+    font-size: 22px;
+    color: var(--cocoa);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cocoa);
+    transition: background .2s var(--ease);
+  }
+  .nav-links a:hover { background: var(--tint); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: transform .18s var(--ease), background .2s var(--ease), color .2s var(--ease);
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--cocoa); color: var(--cream); }
+  .btn-primary:hover { background: var(--ink); }
+  .btn-butter { background: var(--butter); color: var(--ink); }
+  .btn-butter:hover { background: var(--cream); border-color: var(--cocoa); }
+  .btn-outline { background: var(--surface); color: var(--cocoa); border-color: var(--line); }
+  .btn-outline:hover { background: var(--butter); border-color: var(--cocoa); }
+
+  /* Mobile Menu Toggle */
+  .menu-btn {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--cocoa);
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Container */
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  .hero {
+    padding: 52px 0 42px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 34px;
+    align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--good);
+    margin-bottom: 14px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 3px;
+    background: var(--cocoa);
+    border-radius: 2px;
+  }
+  .hero h1 { font-size: clamp(44px, 6.2vw, 76px); margin-bottom: 12px; }
+  .hero .tagline {
+    font-size: clamp(19px, 2.3vw, 24px);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .hero p {
+    font-size: 16.5px;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 24px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-shot {
+    background: var(--ink);
+    border-radius: 20px;
+    padding: 8px;
+    box-shadow: 0 22px 54px rgba(42,28,18,0.20);
+    border: 1px solid var(--line);
+    transition: transform .4s var(--ease);
+  }
+  .hero-shot:hover { transform: translateY(-4px); }
+  .hero-shot img { width: 100%; display: block; border-radius: 14px; }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 14px 0 48px;
+  }
+  .stat {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 14px;
+    text-align: center;
+  }
+  .stat strong {
+    display: block;
+    font-family: "Archivo", sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--cocoa);
+    line-height: 1.05;
+  }
+  .stat span { font-size: 12.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* Sections */
+  section { padding: 36px 0; }
+  .sec-head { margin-bottom: 22px; }
+  .sec-head h2 { font-size: clamp(28px, 3.8vw, 42px); margin-bottom: 6px; }
+  .sec-head p { color: var(--muted); font-size: 16px; max-width: 640px; }
+
+  /* Grid Cards */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 6px 20px rgba(71,39,17,0.06);
+    transition: transform .24s var(--ease), border-color .24s var(--ease);
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--cocoa); background: var(--surface); }
+  .card .pill {
+    display: inline-block;
+    background: var(--butter);
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .card h3 { font-size: 18px; font-weight: 800; color: var(--cocoa); margin-bottom: 6px; }
+  .card p { font-size: 14.5px; color: var(--muted); }
+
+  /* Screenshot Tabs */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    color: var(--cocoa);
+    font-weight: 700;
+    font-size: 13.5px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .2s var(--ease), color .2s var(--ease);
+  }
+  .tab.active, .tab:hover { background: var(--cocoa); color: var(--cream); border-color: var(--cocoa); }
+  .showcase {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 12px;
+    box-shadow: 0 14px 40px rgba(42,28,18,0.12);
+  }
+  .showcase img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+    transition: opacity .3s var(--ease);
+  }
+  .showcase-cap { padding: 12px 6px 4px; font-size: 14px; color: var(--muted); font-weight: 500; }
+
+  /* Interactive Scam Shield Demo */
+  .demo-box {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 20px;
+    align-items: start;
+  }
+  textarea {
+    width: 100%;
+    min-height: 120px;
+    background: var(--surface);
+    border: 1px solid rgba(90,52,24,0.30);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: var(--ink);
+    resize: vertical;
+    margin-bottom: 10px;
+  }
+  .demo-result {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .risk-num {
+    font-family: "Archivo", sans-serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--cocoa);
+    line-height: 1;
+  }
+  .risk-bar {
+    height: 10px;
+    background: var(--paper);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 10px 0 12px;
+  }
+  .risk-fill { height: 100%; width: 0%; background: var(--good); transition: width .35s var(--ease), background .35s var(--ease); }
+
+  /* Colleges Search */
+  .college-search {
+    width: 100%;
+    max-width: 440px;
+    background: var(--surface);
+    border: 1px solid rgba(90,52,24,0.30);
+    border-radius: 999px;
+    padding: 11px 18px;
+    font-size: 14.5px;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .college-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .chip.highlight { background: var(--cocoa); color: var(--cream); border-color: var(--cocoa); }
+
+  /* Run Band */
+  .run-band {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 22px;
+    padding: 34px;
+    margin: 30px 0 40px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .run-band h2 { color: var(--butter); font-size: clamp(26px, 3.5vw, 38px); margin-bottom: 8px; }
+  .run-band p { color: rgba(251,244,226,0.82); font-size: 15px; margin-bottom: 16px; }
+  pre {
+    background: rgba(251,244,226,0.08);
+    border: 1px solid rgba(251,244,226,0.16);
+    border-radius: 14px;
+    padding: 16px;
+    overflow-x: auto;
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    color: var(--cream);
+    line-height: 1.6;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 24px 0 36px;
+    color: var(--muted);
+    font-size: 13.5px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* Reveal Animation */
+  .reveal { opacity: 0; transform: translateY(14px); filter: blur(4px); transition: opacity .6s var(--ease), transform .6s var(--ease), filter .6s var(--ease); }
+  .reveal.in { opacity: 1; transform: translateY(0); filter: blur(0); }
+
+  /* Responsive */
+  @media (max-width: 960px) {
+    .hero, .demo-box, .run-band { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .grid-3 { grid-template-columns: 1fr; }
+    .menu-btn { display: inline-flex; }
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--cream);
+      border-bottom: 1px solid var(--line);
+      flex-direction: column;
+      align-items: stretch;
+      padding: 12px 16px 16px;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 11px 14px; }
+    .hero { padding-top: 30px; }
+    .run-band { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <line x1="8" y1="22" x2="16" y2="8" stroke="#5A3418" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="24" y1="22" x2="16" y2="8" stroke="#5A3418" stroke-width="2.6" stroke-linecap="round"/>
+        <line x1="8" y1="22" x2="24" y2="22" stroke="#5A3418" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="16" cy="8" r="4.5" fill="#C47A24"/>
+        <circle cx="8" cy="22" r="4" fill="#5A3418"/>
+        <circle cx="24" cy="22" r="4" fill="#5A3418"/>
+      </svg>
+      Jodaan
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#scam-demo">Scam Shield</a>
+      <a href="#colleges">38 Colleges</a>
+      <a href="assets/Jodaan-Project-Summary.pdf" target="_blank">Summary PDF</a>
+      <a class="btn btn-primary" href="https://github.com/rahulkumar1311/college-project" target="_blank" style="color:#FBF4E2;">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="reveal in">
+      <div class="eyebrow">Bihar Engineering Network</div>
+      <h1 class="display">Right student.<br>Right opportunity.<br>Right match.</h1>
+      <p class="tagline">Built for all 38 BEU Government Engineering Colleges.</p>
+      <p>Jodaan is an intelligent Java desktop opportunity network connecting Bihar engineering students with matched internships, hackathons, mentors, inter-college resources, scam detection, and proof portfolios — powered by pure Java ML and SQLite.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/rahulkumar1311/college-project" target="_blank">View Source on GitHub</a>
+        <a class="btn btn-butter" href="assets/Jodaan-Project-Summary.pdf" target="_blank">Open Project PDF</a>
+        <a class="btn btn-outline" href="#scam-demo">Try Scam Shield</a>
+      </div>
+    </div>
+    <div class="hero-shot reveal in">
+      <img src="assets/Dashboard1280.png" alt="Jodaan Dashboard preview">
+    </div>
+  </section>
+
+  <div class="stats reveal">
+    <div class="stat"><strong>118</strong><span>Java Source Files</span></div>
+    <div class="stat"><strong>41</strong><span>SQLite Tables</span></div>
+    <div class="stat"><strong>38</strong><span>BEU Colleges</span></div>
+    <div class="stat"><strong>71/71</strong><span>Tests Passing</span></div>
+  </div>
+
+  <section id="features" class="reveal">
+    <div class="sec-head">
+      <h2 class="display">Everything students miss, in one place.</h2>
+      <p>Clean MVC + Service + Repository architecture in pure Java 25, JavaFX 25, SQLite, and Gson — zero Python, zero external ML libraries.</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <span class="pill">Live Engine</span>
+        <h3>Opportunity Radar</h3>
+        <p>Internships, hackathons, scholarships, jobs &amp; research with expiry-warning badges and 14 permitted source connectors plus CSV/JSON imports.</p>
+      </article>
+      <article class="card">
+        <span class="pill">Pure Java ML</span>
+        <h3>AvsarRank Engine</h3>
+        <p>Manual Random Forest (25 trees, depth 6) vs Logistic Regression baseline. Predicts Apply Now / Consider / Skip with 0–100 score and clear reasons.</p>
+      </article>
+      <article class="card">
+        <span class="pill">Safety</span>
+        <h3>Scam Shield</h3>
+        <p>Indian scam rule checks + manual Naive Bayes classifier catch fee demands, OTP traps, and security deposits before students apply.</p>
+      </article>
+      <article class="card">
+        <span class="pill">Security</span>
+        <h3>Campus Trust Gate</h3>
+        <p>Official college roster check, hashed 6-digit college email OTP, salted PBKDF2 passwords, login lockout, and mentor approval workflow.</p>
+      </article>
+      <article class="card">
+        <span class="pill">Network</span>
+        <h3>Mentor &amp; Team Graph</h3>
+        <p>Matches mentors, alumni, faculty, and hackathon teammates by skills, branch, year, goal, and college — with IST slots, bookings &amp; reviews.</p>
+      </article>
+      <article class="card">
+        <span class="pill">Ecosystem</span>
+        <h3>Resources, Portfolio &amp; Admin</h3>
+        <p>Inter-college lab/session requests, verified Proof Portfolio with NAAC/NBA-style evidence exports, and Admin Gap Analytics dashboard.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="screens" class="reveal">
+    <div class="sec-head">
+      <h2 class="display">Explore the desktop app.</h2>
+      <p>Switch between screens captured directly from the Jodaan JavaFX desktop application.</p>
+    </div>
+    <div class="tabs" id="screenTabs">
+      <button class="tab active" data-img="assets/Dashboard1280.png" data-cap="Dashboard hero carousel with warm editorial scrim, live parallax, and butter progress ring.">Dashboard</button>
+      <button class="tab" data-img="assets/DashboardRows1280.png" data-cap="Top 10 AvsarRank picks, featured portrait posters, and logo-tile opportunity rows.">Rows &amp; Picks</button>
+      <button class="tab" data-img="assets/Opportunities1280.png" data-cap="Opportunities browser with filters, eligibility hints, and deadline warning badges.">Opportunities</button>
+      <button class="tab" data-img="assets/Mentors1280.png" data-cap="Mentor &amp; Team matching graph across Bihar engineering colleges.">Mentors</button>
+      <button class="tab" data-img="assets/ScamShield1280.png" data-cap="Scam Shield combining Indian rule checks with a manual Java Naive Bayes classifier.">Scam Shield</button>
+      <button class="tab" data-img="assets/Login1280.png" data-cap="Split-screen Login with Campus Trust Gate and responsive mobile collapse.">Login</button>
+    </div>
+    <div class="showcase">
+      <img id="showcaseImg" src="assets/Dashboard1280.png" alt="Jodaan screenshot">
+      <div class="showcase-cap" id="showcaseCap">Dashboard hero carousel with warm editorial scrim, live parallax, and butter progress ring.</div>
+    </div>
+  </section>
+
+  <section id="scam-demo" class="reveal">
+    <div class="sec-head">
+      <h2 class="display">Try the Scam Shield logic.</h2>
+      <p>A lightweight browser preview of the red-flag rules Jodaan runs natively in Java inside the desktop app.</p>
+    </div>
+    <div class="demo-box">
+      <div>
+        <textarea id="scamInput" placeholder="Paste an internship or job message here...">Guaranteed paid internship! Pay Rs 1570 registration fee today and share your OTP on WhatsApp to confirm your seat urgently.</textarea>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" id="checkScamBtn">Analyze Risk</button>
+          <button class="btn btn-outline" id="loadScamBtn">Load Fee Scam</button>
+          <button class="btn btn-outline" id="loadSafeBtn">Load Genuine Sample</button>
+        </div>
+      </div>
+      <div class="demo-result">
+        <div style="font-size:12px; font-weight:700; text-transform:uppercase; color:var(--muted); letter-spacing:0.08em;">Risk Score</div>
+        <div class="risk-num" id="riskScore">-- / 100</div>
+        <div class="risk-bar"><div class="risk-fill" id="riskFill"></div></div>
+        <div id="riskLevel" style="font-weight:800; color:var(--cocoa); margin-bottom:6px;">Click "Analyze Risk"</div>
+        <ul id="riskReasons" style="padding-left:18px; font-size:13.5px; color:var(--muted);"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="colleges" class="reveal">
+    <div class="sec-head">
+      <h2 class="display">All 38 BEU Colleges.</h2>
+      <p>Every Bihar Engineering University government engineering college is built into Jodaan's database and searchable picker.</p>
+    </div>
+    <input class="college-search" id="collegeSearch" type="search" placeholder="Search colleges (e.g. Jamui, Bhagalpur, Katihar, Gaya)...">
+    <div class="college-chips" id="collegeChips"></div>
+  </section>
+
+  <section class="run-band reveal">
+    <div>
+      <h2 class="display">Run the JavaFX Desktop App</h2>
+      <p>Jodaan runs locally with Java 25, JavaFX 25, Maven, and an auto-seeded SQLite database. Full ML ranking, OTP demo, and bookings work offline right out of the box.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn btn-butter" href="https://github.com/rahulkumar1311/college-project" target="_blank">Clone Repository</a>
+        <a class="btn btn-outline" href="assets/Jodaan-Project-Summary.pdf" target="_blank" style="background:transparent; color:#FBF4E2; border-color:rgba(251,244,226,0.35);">Download Summary PDF</a>
+      </div>
+    </div>
+    <pre>git clone https://github.com/rahulkumar1311/college-project.git
+cd college-project
+
+# Run all 71 JUnit 5 tests
+mvn clean test
+
+# Launch the desktop application
+mvn javafx:run</pre>
+  </section>
+
+  <footer>
+    <span><strong>Jodaan</strong> &mdash; Right student. Right opportunity. Right match.</span>
+    <span>Java 25 &bull; JavaFX 25 &bull; SQLite &bull; Pure Java ML</span>
+  </footer>
+</main>
+
+<script>
+  // Mobile menu
+  const menuBtn = document.getElementById("menuBtn");
+  const navLinks = document.getElementById("navLinks");
+  menuBtn.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", String(open));
+  });
+  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+  // Reveal on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("in"); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+  // Screenshot tabs
+  const img = document.getElementById("showcaseImg");
+  const cap = document.getElementById("showcaseCap");
+  document.querySelectorAll("#screenTabs .tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#screenTabs .tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      img.style.opacity = 0.25;
+      setTimeout(() => {
+        img.src = btn.dataset.img;
+        cap.textContent = btn.dataset.cap;
+        img.style.opacity = 1;
+      }, 150);
+    });
+  });
+
+  // Scam Shield preview
+  const rules = [
+    { re: /(registration fee|enrolment fee|security deposit|pay rs|₹\s*\d+|training fee)/i, w: 45, msg: "Asks for an upfront fee or security deposit." },
+    { re: /\botp\b|cvv|pin|bank password/i, w: 40, msg: "Requests sensitive OTP or banking credentials." },
+    { re: /guaranteed|100%\s*placement|no interview/i, w: 20, msg: "Promises a guaranteed offer without screening." },
+    { re: /whatsapp|telegram|urgent|today only|limited seats/i, w: 18, msg: "Uses urgency tactics or unofficial messaging channels." }
+  ];
+  function analyzeScam() {
+    const text = document.getElementById("scamInput").value.trim();
+    let score = 4;
+    const reasons = [];
+    for (const r of rules) {
+      if (r.re.test(text)) { score += r.w; reasons.push(r.msg); }
+    }
+    score = Math.min(98, score);
+    if (!reasons.length) reasons.push("No fee demands, OTP traps, or urgency red flags detected.");
+    document.getElementById("riskScore").textContent = `${score} / 100`;
+    const fill = document.getElementById("riskFill");
+    fill.style.width = `${score}%`;
+    fill.style.background = score >= 60 ? "#A33328" : (score >= 30 ? "#C47A24" : "#28624C");
+    document.getElementById("riskLevel").textContent = score >= 60 ? "High Risk — Likely Scam" : (score >= 30 ? "Medium Risk — Verify Carefully" : "Low Risk — Looks Genuine");
+    document.getElementById("riskReasons").innerHTML = reasons.map(r => `<li>${r}</li>`).join("");
+  }
+  document.getElementById("checkScamBtn").addEventListener("click", analyzeScam);
+  document.getElementById("loadScamBtn").addEventListener("click", () => {
+    document.getElementById("scamInput").value = "Guaranteed paid internship! Pay Rs 1570 registration fee today and share your OTP on WhatsApp to confirm your seat urgently.";
+    analyzeScam();
+  });
+  document.getElementById("loadSafeBtn").addEventListener("click", () => {
+    document.getElementById("scamInput").value = "Summer Java Backend Internship (Remote). Apply via our official university careers portal. No fee required. Technical interview scheduled after resume screening.";
+    analyzeScam();
+  });
+
+  // 38 BEU Colleges
+  const colleges = [
+    "Bhagalpur College of Engineering", "Muzaffarpur Institute of Technology",
+    "Gaya College of Engineering", "Motihari College of Engineering",
+    "Darbhanga College of Engineering", "Nalanda College of Engineering, Chandi",
+    "Lok Nayak Jai Prakash Institute of Technology, Chapra", "Bakhtiyarpur College of Engineering",
+    "Sitamarhi Institute of Technology", "Rashtrakavi Ramdhari Singh Dinkar College of Engineering, Begusarai",
+    "Sershah College of Engineering, Sasaram", "B. P. Mandal College of Engineering, Madhepura",
+    "Katihar Engineering College", "Purnea College of Engineering",
+    "Saharsa College of Engineering", "Supaul College of Engineering",
+    "Government Engineering College, Banka", "Government Engineering College, Vaishali",
+    "Government Engineering College, Jamui", "Government Engineering College, Nawada",
+    "Government Engineering College, Kishanganj", "Shri Phanishwar Nath Renu Engineering College, Araria",
+    "Government Engineering College, Munger", "Government Engineering College, Sheohar",
+    "Government Engineering College, West Champaran", "Government Engineering College, Aurangabad",
+    "Government Engineering College, Kaimur", "Government Engineering College, Gopalganj",
+    "Government Engineering College, Madhubani", "Government Engineering College, Siwan",
+    "Government Engineering College, Jehanabad", "Government Engineering College, Arwal",
+    "Government Engineering College, Khagaria", "Government Engineering College, Buxar",
+    "Government Engineering College, Bhojpur", "Government Engineering College, Sheikhpura",
+    "Government Engineering College, Lakhisarai", "Government Engineering College, Samastipur"
+  ];
+  const chipsEl = document.getElementById("collegeChips");
+  function renderColleges(q = "") {
+    const query = q.trim().toLowerCase();
+    const list = query ? colleges.filter(c => c.toLowerCase().includes(query)) : colleges;
+    chipsEl.innerHTML = list.map(c =>
+      `<span class="chip${c.includes("Jamui") ? " highlight" : ""}">${c}</span>`
+    ).join("");
+  }
+  document.getElementById("collegeSearch").addEventListener("input", e => renderColleges(e.target.value));
+  renderColleges();
+</script>
+</body>
+</html>
