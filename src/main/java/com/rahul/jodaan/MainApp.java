@@ -25,8 +25,8 @@ public class MainApp extends Application {
 
         primaryStage.setTitle("Jodaan — Right student. Right opportunity. Right match.");
         var screen = Screen.getPrimary().getVisualBounds();
-        primaryStage.setMinWidth(Math.min(1024, screen.getWidth()));
-        primaryStage.setMinHeight(Math.min(620, screen.getHeight()));
+        primaryStage.setMinWidth(Math.min(360, screen.getWidth()));
+        primaryStage.setMinHeight(Math.min(540, screen.getHeight()));
         showLoginScreen();
         primaryStage.show();
     }
