@@ -1,0 +1,9 @@
+# Jodaan - Safe Source API Configuration Example
+# Copy this file to config/source-api.properties and fill in only permitted API keys.
+# Never commit config/source-api.properties or .env to version control.
+# Environment variables (with the same names) take precedence over this file.
+
+DEVPOST_API_KEY=
+HACKEREARTH_API_KEY=
+CUSTOM_FEED_URL=
+CUSTOM_FEED_API_KEY=

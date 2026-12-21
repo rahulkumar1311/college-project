@@ -1,0 +1,6 @@
+# Jodaan - Optional Payment Gateway Configuration Example
+# Copy to config/payment-gateway.properties (gitignored) or set environment variables.
+# Never hardcode or commit secret keys.
+PAYMENT_GATEWAY_PROVIDER=
+PAYMENT_GATEWAY_KEY_ID=
+PAYMENT_GATEWAY_KEY_SECRET=

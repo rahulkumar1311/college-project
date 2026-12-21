@@ -1,0 +1,13 @@
+target/
+.idea/
+*.iml
+.vscode/
+.github/modernize/
+data/jodaan.db
+data/remembered_user.properties
+data/image-cache/
+data/user-uploads/
+config/source-api.properties
+config/email-otp.properties
+config/payment-gateway.properties
+.env
