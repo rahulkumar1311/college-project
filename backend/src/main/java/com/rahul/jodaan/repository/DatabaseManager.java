@@ -25,7 +25,8 @@ import java.util.Set;
  */
 public class DatabaseManager {
 
-    private static final String DEFAULT_DB_PATH = "data/jodaan.db";
+    private static final String DEFAULT_DB_PATH =
+            new File("database").isDirectory() ? "database/jodaan.db" : "../database/jodaan.db";
     private static String jdbcUrl = "jdbc:sqlite:" + DEFAULT_DB_PATH;
 
     private DatabaseManager() {}
