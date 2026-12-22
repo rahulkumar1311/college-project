@@ -5,7 +5,16 @@ import com.rahul.jodaan.model.NotificationItem;
 import com.rahul.jodaan.model.User;
 import com.rahul.jodaan.service.AppContext;
 import com.rahul.jodaan.util.AnimationUtil;
+import com.rahul.jodaan.util.DateFormatter;
 import com.rahul.jodaan.util.JodaanLogo;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
+import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.PauseTransition;
@@ -198,26 +207,146 @@ public class MainController {
         User user = AppContext.auth().getCurrentUser();
         if (user == null) return;
         List<NotificationItem> items = AppContext.users().findNotificationsForUser(user.getId());
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.initOwner(navigation.getScene().getWindow());
-        alert.getDialogPane().getStylesheets().addAll(navigation.getScene().getStylesheets());
-        alert.setTitle("Jodaan");
-        alert.setHeaderText("Notifications");
-        if (items.isEmpty()) {
-            alert.setContentText("You have no notifications yet.");
-        } else {
-            StringBuilder content = new StringBuilder();
-            for (NotificationItem item : items) {
-                content.append(item.isRead() ? "" : "New · ").append(item.getTitle()).append(" · ")
-                        .append(item.getCreatedAt()).append("\n").append(item.getMessage()).append("\n\n");
-            }
-            TextArea list = new TextArea(content.toString().strip());
-            list.setEditable(false);
-            list.setWrapText(true);
-            list.setPrefRowCount(12);
-            alert.getDialogPane().setContent(list);
+        long unreadCount = items.stream().filter(n -> !n.isRead()).count();
+
+        Stage modal = new Stage();
+        modal.initOwner(navigation.getScene().getWindow());
+        modal.initModality(Modality.WINDOW_MODAL);
+        modal.setTitle("Jodaan — Notifications");
+        modal.setMinWidth(440);
+        modal.setMinHeight(340);
+
+        VBox root = new VBox(14);
+        root.setPadding(new Insets(20, 22, 18, 22));
+        root.setStyle("-fx-background-color: -jd-paper;");
+
+        // Header row
+        HBox header = new HBox(10);
+        header.setAlignment(Pos.CENTER_LEFT);
+        Label titleLbl = new Label("Notifications");
+        titleLbl.setStyle("-fx-font-size: 21px; -fx-font-weight: bold; -fx-text-fill: -jd-cocoa;");
+        header.getChildren().add(titleLbl);
+
+        if (unreadCount > 0) {
+            Label unreadPill = new Label(unreadCount + " New");
+            unreadPill.getStyleClass().add("badge-warning");
+            unreadPill.setMinWidth(Region.USE_PREF_SIZE);
+            header.getChildren().add(unreadPill);
         }
-        alert.showAndWait();
+
+        Region hSpacer = new Region();
+        HBox.setHgrow(hSpacer, Priority.ALWAYS);
+        Button markReadBtn = new Button("Mark all read");
+        markReadBtn.getStyleClass().add("compact-secondary-button");
+        markReadBtn.setDisable(unreadCount == 0);
+        header.getChildren().addAll(hSpacer, markReadBtn);
+
+        // Card list inside ScrollPane
+        VBox listBox = new VBox(10);
+        listBox.setPadding(new Insets(2, 2, 4, 2));
+
+        if (items.isEmpty()) {
+            VBox empty = new VBox(6);
+            empty.setAlignment(Pos.CENTER);
+            empty.setPadding(new Insets(36, 20, 36, 20));
+            empty.getStyleClass().add("soft-box");
+            Label emptyTitle = new Label("You're all caught up");
+            emptyTitle.setStyle("-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -jd-cocoa;");
+            Label emptySub = new Label("New matches, mentor bookings, and safety alerts will appear here.");
+            emptySub.setWrapText(true);
+            emptySub.getStyleClass().add("muted-text");
+            empty.getChildren().addAll(emptyTitle, emptySub);
+            listBox.getChildren().add(empty);
+        } else {
+            for (NotificationItem item : items) {
+                HBox card = new HBox(12);
+                card.setAlignment(Pos.TOP_LEFT);
+                card.setPadding(new Insets(12, 14, 12, 14));
+                String borderLeft = !item.isRead()
+                        ? "-fx-border-color: -jd-cocoa; -fx-border-width: 0 0 0 4; -fx-background-color: -jd-surface;"
+                        : "-fx-border-color: -jd-line; -fx-border-width: 1; -fx-background-color: -jd-cream;";
+                card.setStyle(borderLeft + " -fx-background-radius: 14; -fx-border-radius: 14;");
+
+                String t = item.getTitle() == null ? "" : item.getTitle();
+                String lower = t.toLowerCase(java.util.Locale.ROOT);
+                String iconText = lower.contains("scam") ? "!"
+                        : (lower.contains("book") ? "✓"
+                        : (lower.contains("team") || lower.contains("invite") ? "★" : "◆"));
+                String iconBg = lower.contains("scam") ? "#F9DDD0"
+                        : (lower.contains("book") || lower.contains("match") ? "#DCEBD9" : "#F1D58A");
+                String iconFg = lower.contains("scam") ? "#A33328"
+                        : (lower.contains("book") || lower.contains("match") ? "#28624C" : "#5A3418");
+
+                Label iconBadge = new Label(iconText);
+                iconBadge.setAlignment(Pos.CENTER);
+                iconBadge.setMinSize(32, 32);
+                iconBadge.setMaxSize(32, 32);
+                iconBadge.setStyle("-fx-background-color: " + iconBg + "; -fx-text-fill: " + iconFg
+                        + "; -fx-font-weight: bold; -fx-font-size: 13px; -fx-background-radius: 999;");
+
+                VBox body = new VBox(3);
+                HBox.setHgrow(body, Priority.ALWAYS);
+
+                HBox topRow = new HBox(8);
+                topRow.setAlignment(Pos.CENTER_LEFT);
+                Label title = new Label(t);
+                title.setWrapText(true);
+                title.setStyle("-fx-font-size: 13.5px; -fx-font-weight: bold; -fx-text-fill: -jd-cocoa;");
+                topRow.getChildren().add(title);
+
+                if (!item.isRead()) {
+                    Label newTag = new Label("New");
+                    newTag.getStyleClass().add("badge-warning");
+                    newTag.setMinWidth(Region.USE_PREF_SIZE);
+                    topRow.getChildren().add(newTag);
+                }
+
+                Region sp = new Region();
+                HBox.setHgrow(sp, Priority.ALWAYS);
+                String dateStr = DateFormatter.formatDisplay(item.getCreatedAt());
+                Label dateLbl = new Label(dateStr);
+                dateLbl.setMinWidth(Region.USE_PREF_SIZE);
+                dateLbl.getStyleClass().add("muted-text");
+                topRow.getChildren().addAll(sp, dateLbl);
+
+                Label msg = new Label(item.getMessage());
+                msg.setWrapText(true);
+                msg.setStyle("-fx-font-size: 12.8px; -fx-text-fill: -jd-ink; -fx-line-spacing: 2;");
+
+                body.getChildren().addAll(topRow, msg);
+                card.getChildren().addAll(iconBadge, body);
+                listBox.getChildren().add(card);
+            }
+        }
+
+        ScrollPane scroll = new ScrollPane(listBox);
+        scroll.setFitToWidth(true);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scroll.getStyleClass().add("scroll-pane");
+        VBox.setVgrow(scroll, Priority.ALWAYS);
+
+        // Footer
+        HBox footer = new HBox(10);
+        footer.setAlignment(Pos.CENTER_RIGHT);
+        Button doneBtn = new Button("Done");
+        doneBtn.getStyleClass().add("primary-button");
+        doneBtn.setOnAction(e -> modal.close());
+        footer.getChildren().add(doneBtn);
+
+        markReadBtn.setOnAction(e -> {
+            AppContext.users().markNotificationsRead(user.getId());
+            refreshHeader();
+            modal.close();
+        });
+
+        root.getChildren().addAll(header, scroll, footer);
+        Scene scene = new Scene(root, 540, 440);
+        scene.getStylesheets().addAll(navigation.getScene().getStylesheets());
+        scene.setOnKeyPressed(e -> { if (e.getCode() == KeyCode.ESCAPE) modal.close(); });
+        modal.setScene(scene);
+        AnimationUtil.fadeIn(root, 200);
+        modal.showAndWait();
+
         if (items.stream().anyMatch(n -> !n.isRead())) {
             AppContext.users().markNotificationsRead(user.getId());
             refreshHeader();
